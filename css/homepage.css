@@ -487,6 +487,11 @@ strong {
   padding-bottom: 0;
 }
 
+.paper > :not(.paper-media):not(.paper-content),
+a[href*="alphaxiv" i] {
+  display: none !important;
+}
+
 @media (min-width: 640px) {
   .paper {
     grid-template-columns: 220px 1fr;
@@ -507,9 +512,16 @@ strong {
 }
 
 .paper-media {
+  grid-column: 1;
+  grid-row: 1;
   width: 100%;
   max-width: 310px;
   justify-self: center;
+}
+
+.paper-content {
+  grid-column: 1;
+  min-width: 0;
 }
 
 @media (min-width: 640px) {
@@ -517,6 +529,11 @@ strong {
     width: 220px;
     max-width: 220px;
     justify-self: start;
+  }
+
+  .paper-content {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
