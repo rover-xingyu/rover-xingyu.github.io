@@ -1,4 +1,61 @@
 (function () {
+  function removeAlphaXivBadges(root) {
+    const scope = root && root.nodeType === 1 ? root : document;
+    const alphaXivSelector =
+      'a[href*="alphaxiv" i], [class*="alphaxiv" i], [id*="alphaxiv" i], [aria-label*="alphaxiv" i], [title*="alphaxiv" i], a, button, [role="button"], span';
+    const candidates = [];
+
+    if (scope.matches && scope.matches(alphaXivSelector)) {
+      candidates.push(scope);
+    }
+
+    candidates.push(...scope.querySelectorAll(alphaXivSelector));
+
+    candidates.forEach((node) => {
+      if (!node.closest(".paper")) {
+        return;
+      }
+
+      const haystack = [
+        node.getAttribute("href"),
+        node.getAttribute("class"),
+        node.getAttribute("id"),
+        node.getAttribute("aria-label"),
+        node.getAttribute("title"),
+        node.children.length === 0 || node.matches("a, button, [role='button']")
+          ? node.textContent
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
+      if (!haystack.includes("alphaxiv")) {
+        return;
+      }
+
+      const target = node.closest("a, button") || node;
+      if (target.closest(".paper")) {
+        target.remove();
+      }
+    });
+  }
+
+  removeAlphaXivBadges(document);
+
+  const alphaXivObserver = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        removeAlphaXivBadges(node);
+      });
+    });
+  });
+
+  alphaXivObserver.observe(document.body, {
+    childList: true,
+    subtree: true,
+  });
+
   document.querySelectorAll("a[href]").forEach((link) => {
     const href = link.getAttribute("href");
     if (
