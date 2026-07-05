@@ -1,1225 +1,748 @@
-﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!doctype html>
 <html lang="en">
   <head>
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="I am a PhD student at the Inception3D Lab, Westlake University, co-supervised by Anpei Chen and Andreas Geiger.">
-    <meta name="keywords" content="Xingyu Chen, Computer Vision, Machine Learning, Spatial Intelligence">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Xingyu Chen is a PhD student at Westlake University and Zhejiang University, working on spatial intelligence, 3D/4D reconstruction, computer vision, and robotics.">
+    <meta name="keywords" content="Xingyu Chen, Chen Xingyu, spatial intelligence, computer vision, 3D reconstruction, 4D reconstruction, robotics, neural radiance fields, Gaussian splatting">
     <meta name="author" content="Xingyu Chen">
-    
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name=viewport content="width=800">
-    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
-    <meta name="generator" content="HTML Tidy for Linux/x86 (vers 11 February 2007), see www.w3.org">
-    
-    <style type="text/css">
-    @import url(https://fonts.googleapis.com/css?family=Roboto:400,400italic,500,500italic,700,700italic,900,900italic,300italic,300);
-    /* @import url(https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons); */
-      /* Color scheme stolen from Sergey Karayev */
-      a {
-      /*color: #b60a1c;*/
-      color: #1772d0;
-      /*color: #bd0a36;*/
-      text-decoration:none;
-      }
-      a:focus, a:hover {
-      color: #f09228;
-      text-decoration:none;
-      }
-      body,td,th,tr,p,a {
-      font-family: 'Roboto', sans-serif;
-      font-size: 15px;
-      font-weight: 300;
-      }
-      strong {
-      font-family: 'Roboto', sans-serif;
-      /*font-family: 'Lato', Verdana, Helvetica, sans-serif;*/
-      /*font-family: 'Avenir Next';*/
-      font-size: 15px;
-      font-weight: 400;
-      }
-      heading {
-      /*font-family: 'Lato', Verdana, Helvetica, sans-serif;*/
-      font-family: 'Roboto', sans-serif;
-      /*font-family: 'Avenir Next';*/
-      /*src: url("./fonts/Roboto_Mono_for_Powerline.ttf");*/
-      font-size: 24px;
-      font-weight: 400;
-      }
-      papertitle {
-      /*font-family: 'Lato', Verdana, Helvetica, sans-serif;*/
-      font-family: 'Roboto', sans-serif;
-      /*font-family: 'Avenir Next';*/
-      /*src: url("./fonts/Roboto_Mono_for_Powerline.ttf");*/
-      font-size: 15px;
-      font-weight:500;
-      }
-      name {
-      /*font-family: 'Lato', Verdana, Helvetica, sans-serif;*/
-      font-family: 'Roboto', sans-serif;
-      /*font-family: 'Avenir Next';*/
-      font-weight: 400;
-      font-size: 32px;
-      }
-      .one
-      {
-      width: 160px;
-      height: 140px;
-      position: relative;
-      }
-      .two
-      {
-      width: 160px;
-      height: 160px;
-      position: absolute;
-      transition: opacity .2s ease-in-out;
-      -moz-transition: opacity .2s ease-in-out;
-      -webkit-transition: opacity .2s ease-in-out;
-      }
-      .fade {
-       transition: opacity .2s ease-in-out;
-       -moz-transition: opacity .2s ease-in-out;
-       -webkit-transition: opacity .2s ease-in-out;
-      }
-      span.highlight {
-          color: #e28353;
-          background-color: transparent;
-          font-weight: 500;
-          white-space: nowrap;
-      }
-      tr.paper-highlight td {
-          background-color: #ffffff;
-          border-top: 1px solid #f4d6c6;
-          border-bottom: 1px solid #f4d6c6;
-      }
-      tr.paper-highlight td:first-child {
-          border-left: 3px solid #e28353;
-      }
-      tr.paper-highlight td:last-child {
-          border-right: 1px solid #f4d6c6;
-      }
-    </style>
+    <meta name="theme-color" content="#f7f8f5">
+
+    <link rel="canonical" href="https://rover-xingyu.github.io/">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Xingyu Chen">
+    <meta property="og:description" content="PhD student working on spatial intelligence, 3D/4D reconstruction, computer vision, and robotics.">
+    <meta property="og:url" content="https://rover-xingyu.github.io/">
+    <meta property="og:image" content="https://rover-xingyu.github.io/img/me3.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Xingyu Chen">
+    <meta name="twitter:description" content="Spatial intelligence, 3D/4D reconstruction, computer vision, and robotics.">
+    <meta name="twitter:image" content="https://rover-xingyu.github.io/img/me3.jpg">
+
+    <title>Xingyu Chen | Spatial Intelligence</title>
     <link rel="icon" type="image/png" href="img/star.png">
-    <title>Xingyu Chen - Homepage</title>
-    <meta http-equiv="Content-Type" content="text/html; charset=us-ascii">
-    <link href='https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
-    <script src="script/functions.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/homepage.css">
+    <script defer src="script/homepage.js"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Xingyu Chen",
+        "alternateName": "陈星宇",
+        "url": "https://rover-xingyu.github.io/",
+        "image": "https://rover-xingyu.github.io/img/me3.jpg",
+        "email": "mailto:roverxingyu@gmail.com",
+        "jobTitle": "PhD Student",
+        "affiliation": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Westlake University",
+            "url": "https://en.westlake.edu.cn/"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Zhejiang University",
+            "url": "https://www.zju.edu.cn/english/"
+          }
+        ],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=gDHPrWEAAAAJ&hl=en",
+          "https://github.com/rover-xingyu/",
+          "https://x.com/RoverXingyu",
+          "https://bsky.app/profile/xingyu-chen.bsky.social"
+        ],
+        "knowsAbout": [
+          "Spatial Intelligence",
+          "Computer Vision",
+          "3D Reconstruction",
+          "4D Reconstruction",
+          "Robotics",
+          "Neural Radiance Fields"
+        ]
+      }
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-09E1P1X08Y"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-09E1P1X08Y');
+    </script>
   </head>
   <body>
-  <table width="800" border="0" align="center" cellspacing="0" cellpadding="0">
-    <tr>
-    <td>
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <!--<tr onmouseout="headshot_stop()" onmouseover="headshot_start()">-->
-        <tr onmouseout="avatar_stop()" onmouseover="avatar_start()">
-        <td width="67%" valign="middle">
-        <p align="center">
-          <name>Xingyu Chen (陈星宇)</name>
-        </p>
-        <p style="font-size: 17px;">
-          <!-- I am a PhD student at the <a style="font-size: inherit;" href="http://www.inception3d.fun/">Inception3D Lab</a>,  -->
-          <!-- <a style="font-size: inherit;" href="https://en.westlake.edu.cn/">Westlake University</a>,  -->
-          <!-- co-supervised by <a style="font-size: inherit;" href="https://apchenstu.github.io/">Anpei Chen</a> and <a style="font-size: inherit;" href="https://www.cvlibs.net/">Andreas Geiger</a>. -->
-          I am a PhD student jointly enrolled at <a style="font-size: inherit;" href="https://en.westlake.edu.cn/">Westlake University</a> and <a style="font-size: inherit;" href="https://www.zju.edu.cn/english/">Zhejiang University</a>, 
-          in the <a style="font-size: inherit;" href="http://www.inception3d.fun/">Inception3D Lab</a>,
-          co-supervised by <a style="font-size: inherit;" href="https://apchenstu.github.io/">Anpei Chen</a> and <a style="font-size: inherit;" href="https://www.cvlibs.net/">Andreas Geiger</a>.
-          
-        </p>
+    <a class="skip-link" href="#content">Skip to content</a>
 
-        <p style="font-size: 17px;">I am fortunate to work with <a style="font-size: inherit;" href="https://xiuyuliang.cn/">Yuliang Xiu</a> at <a style="font-size: inherit;" href="https://xiuyuliang.cn/group.html">Endless AI Lab</a>
-          and interned at <a style="font-size: inherit;" href="https://ailab.tencent.com/ailab/en/index/">Tencent AI Lab</a>, collaborating with <a style="font-size: inherit;" href="https://xuanwangvc.github.io/">Xuan Wang</a> and <a style="font-size: inherit;" href="https://qzhang-cv.github.io/">Qi Zhang</a>. 
-          I got my M.S. from <a style="font-size: inherit;" href="http://en.xjtu.edu.cn">Xi'an Jiaotong University</a> and my B.S. from <a style="font-size: inherit;" href="http://english.cqu.edu.cn/">Chongqing University</a>.
-        </p>
-        <p style="font-size: 17px;">
-          I work on <span class="highlight">spatial intelligence</span> across computer vision, machine learning, computer graphics, and robotics.
-        </p>
-
-        <p align=center>
-          <a href="mailto:roverxingyu@gmail.com">Email</a> &nbsp|&nbsp
-          <a href="https://scholar.google.com/citations?user=gDHPrWEAAAAJ&hl=en">Google Scholar</a> &nbsp|&nbsp
-          <a href="https://github.com/rover-xingyu/">GitHub</a>  &nbsp|&nbsp
-          <a href="https://x.com/RoverXingyu">Twitter</a>  &nbsp|&nbsp
-          <a href="https://bsky.app/profile/xingyu-chen.bsky.social">Bluesky</a>
-
-        </p>
-        </td>
-        <!-- <td width="33%">
-          <img src="img/me3.jpg" width="250" alt="headshot">
-        </td> -->
-
-        <td width="33%">
-          <!-- <a href="img/me3.jpg"> -->
-            <div class="one" style="width:250; height:auto; position:relative;">
-              <div class="two" id='avatar_image' style="width:250; height:auto; position:absolute; top:0; left:0;">
-                <img src="img/me4o.png" width="250" alt="alternative headshot" style="border-radius: 0%; aspect-ratio: 1/1; object-fit: cover;">
-              </div>
-              <img src='img/me3.jpg' width="250" alt="headshot" style="border-radius: 0%; aspect-ratio: 1/1; object-fit: cover;">
-            </div>
-          <!-- </a> -->
-          <script type="text/javascript">
-            function avatar_start() {
-              document.getElementById('avatar_image').style.opacity = "1";
-            }
-
-            function avatar_stop() {
-              document.getElementById('avatar_image').style.opacity = "0";
-            }
-            avatar_stop()
-          </script>
-        </td>
-
-      </tr>
-      </table>
-
-      <!-- <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <td width="10%" valign="middle">
-          <a href="https://ethz.ch/en.html"><img src="media/eth_logo.png" width="120"></a>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://www.is.mpg.de/"><img src="media/mpi_logo.png" width="60"></a>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://research.google/"><img src="media/google_logo.png" width="55"></a>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://about.facebook.com/realitylabs/"><img src="media/frl_logo.png" width="60"></a>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://www.inria.fr/en/"><img src="media/inria_logo.jpg" width="90"></a>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://vision.in.tum.de"><img src="media/tum_logo.jpg" width="60"></a>
-        </td>	
-        <td width="10%" valign="middle">
-          <a href="https://www.vibot.org"><img src="media/vibot_logo_transparent.png" width="35"></a></td>
-        </td>
-        <td width="10%" valign="middle">
-          <a href="https://en.xjtu.edu.cn/"><img src="media/xjtu_logo.png" width="50"></a></td>
-        </td>	
-      </tr>
-      </table> -->
-
-
-      <!-- Academic Services -->
-      <!-- <table width="100%" align="left" border="0" cellspacing="0" cellpadding="0" style="margin-left: 0; padding-left: 0; margin-bottom: 0;">
-        <tr>
-          <td style="padding-left: 0;">
-            <table width="100%" border="0" cellspacing="20" style="margin-left: 0;">
-              <tr>
-                <td width="35%" style="vertical-align: top; padding-left: 0;">
-                  <strong style="font-size: 22px;">Academic Services</strong>
-                  <ul style="font-size: 17px; padding-left: 20px;">
-                    <li><strong style="font-size: 17px;">Conference Area Chair</strong> 
-                      <ul style="margin-top: 5px;">
-                        <li>NeurIPS 2025</li>
-                      </ul>
-                    </li>
-                  </ul>
-                </td>
-                <td width="65%" style="vertical-align: top;">
-                  <ul style="font-size: 17px;">
-                    <li><strong style="font-size: 17px;">Conference Reviewer</strong>
-                      <ul style="margin-top: 10px;">
-                        <li>Computer Vision: CVPR, ICCV, ECCV, 3DV</li>
-                        <li>Machine Learning: NeurIPS, ICLR, ICML</li>
-                        <li>Robotics: IROS</li>
-                      </ul>
-                    </li>
-                  </ul>
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-      </table> -->
-
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" style="margin-top: 0;">
-
-      <tr>
-        <td width="100%" valign="middle" style="padding-top: 0;">
-          <heading>Research</heading>
+    <main id="content" class="container">
+      <header class="hero">
+        <div class="hero-copy">
+          <div class="hero-name">
+            <h1>Xingyu Chen</h1>
+            <p class="chinese-name">陈星宇</p>
+          </div>
+          <p class="tagline hero-spacer" aria-hidden="true">&nbsp;</p>
           <p>
-            The world we see is constantly changing: how do intelligent systems generalize to new observations? 
-            This question led me to quest for an understanding of the mechanisms underlying spatial intelligence 
-            and to develop methods for enabling artificial intelligence with this remarkable capability. 
+            I am a PhD student jointly enrolled at
+            <a href="https://en.westlake.edu.cn/">Westlake University</a> and
+            <a href="https://www.zju.edu.cn/english/">Zhejiang University</a>,
+            <span class="keep-together">in the <a href="http://www.inception3d.fun/">Inception3D Lab</a></span>, co-supervised by
+            <a href="https://apchenstu.github.io/">Anpei Chen</a> and
+            <a href="https://www.cvlibs.net/">Andreas Geiger</a>.
           </p>
           <p>
-            Specifically, I am investigating how generalizability can emerge from reusable 3D & 4D representations, 
-            how these representations of the dynamic 3D world could be learned from images & videos, 
-            and how inductive biases could serve as expert knowledge to reduce unknown parameters and make learning more efficient.  
+            I am fortunate to work with <a href="https://xiuyuliang.cn/">Yuliang Xiu</a> at
+            <a href="https://xiuyuliang.cn/group.html">Endless AI Lab</a> and interned at
+            <a href="https://ailab.tencent.com/ailab/en/index/">Tencent AI Lab</a>, collaborating with
+            <a href="https://xuanwangvc.github.io/">Xuan Wang</a> and
+            <a href="https://qzhang-cv.github.io/">Qi Zhang</a>. I got my M.S. from
+            <a href="http://en.xjtu.edu.cn">Xi'an Jiaotong University</a> and my B.S. from
+            <a href="http://english.cqu.edu.cn/">Chongqing University</a>.
           </p>
-          <p><strong style="font-size: 16px;">Equal Contribution *, Corresponding Author †, Project Lead ⚑</strong>
+          <p>
+            I work on <span class="highlight">spatial intelligence</span> across computer vision,
+            machine learning, <span class="keep-together">computer graphics, and robotics.</span>
           </p>
-        </td>
-      </tr>
-      </table>
+          <nav class="social-links" aria-label="Social links">
+            <a class="social-icon" href="mailto:roverxingyu@gmail.com" aria-label="Email" title="Email">
+              <span class="social-label">Email</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="https://scholar.google.com/citations?user=gDHPrWEAAAAJ&hl=en" aria-label="Google Scholar" title="Google Scholar">
+              <span class="social-label">Scholar</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M5.242 13.769 0.5 9.5 12 1l11.5 8.5-4.742 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="https://github.com/rover-xingyu/" aria-label="GitHub" title="GitHub">
+              <span class="social-label">GitHub</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="https://x.com/RoverXingyu" aria-label="X / Twitter" title="X / Twitter">
+              <span class="social-label">Twitter</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817-5.963 6.817H1.683l7.73-8.835L1.25 2.25h6.826l4.713 6.231 5.455-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"></path>
+              </svg>
+            </a>
+            <a class="social-icon" href="https://bsky.app/profile/xingyu-chen.bsky.social" aria-label="Bluesky" title="Bluesky">
+              <span class="social-label">Bluesky</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 10.8c-1.09-2.11-4.05-6.05-6.8-7.99C2.57.94 1.56 1.27.9 1.56.14 1.91 0 3.08 0 3.77c0 .69.38 5.65.62 6.48.82 2.74 3.71 3.66 6.38 3.26-3.91.58-7.39-2-4.48 4.47 3.19 7.16 4.38-1.53 9.48-4.35 5.1 2.82 6.29 11.5 9.48 4.35 2.91-6.47-.57-3.89-4.48-4.47 2.67.4 5.56-.52 6.38-3.26.24-.83.62-5.79.62-6.48s-.14-1.86-.9-2.21c-.66-.29-1.67-.62-4.3 1.25-2.75 1.94-5.71 5.88-6.8 7.99z"></path>
+              </svg>
+            </a>
+          </nav>
+        </div>
 
-        <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
-          <tr onmouseout="r3_stop()" onmouseover="r3_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one" style="width:160px;height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f7f7f8;">
-                <div class="two" id='r3_image' style="top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f7f7f8;"><video style="width:100%;height:100%;object-fit:cover;" muted autoplay loop playsinline>
+        <a class="portrait media-swap media-square" href="img/me3.jpg" download="Xingyu_Chen_portrait.jpg" aria-label="Open Xingyu Chen portrait" title="Open portrait image">
+          <img src="img/me3.jpg" alt="Xingyu Chen portrait" loading="eager">
+          <img class="media-hover" src="img/me4o.png" alt="" aria-hidden="true">
+        </a>
+      </header>
+
+      <section class="section" id="research">
+        <div class="section-header">
+          <div>
+            <h2>Research</h2>
+          </div>
+        </div>
+
+        <div class="research-intro">
+          <p>
+            The world we see is constantly changing: how do intelligent systems generalize to new observations?
+            This question led me to quest for an understanding of the mechanisms underlying spatial intelligence
+            and to develop methods for enabling artificial intelligence with this remarkable capability.
+          </p>
+          <p>
+            Specifically, I am investigating how generalizability can emerge from reusable 3D &amp; 4D representations,
+            how these representations of the dynamic 3D world could be learned from images &amp; videos,
+            and how inductive biases could serve as expert knowledge to reduce unknown parameters and make learning more efficient.
+          </p>
+        </div>
+        <p class="note">Equal Contribution *, Corresponding Author †, Project Lead ⚑</p>
+
+        <div class="paper-list" id="paper-list">
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-r3 media-contain" href="https://kevinxu02.github.io/r3-site/" aria-label="R3 project page">
+              <img src="img/r3.svg" alt="R3 confidence-weighted pairwise pose graph">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/r3.mp4?v=4x360" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/r3.svg' style="width:100%;height:100%;object-fit:contain;" alt="R3 confidence-weighted pairwise pose graph">
-              </div>
-              <script type="text/javascript">
-                function r3_start() {
-                  document.getElementById('r3_image').style.opacity = "1";
-                }
-
-                function r3_stop() {
-                  document.getElementById('r3_image').style.opacity = "0";
-                }
-                r3_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://kevinxu02.github.io/r3-site/">
-                <papertitle><i>R</i><sup>3</sup>: 3D Reconstruction via Relative Regression</papertitle>
-              </a>
-              <br>
-              <a href="https://scholar.google.com/citations?user=lrQz7-sAAAAJ">Congrong Xu</a>,
-              <a href="https://gaohchen.github.io/">Huachen Gao</a>,
-              <strong>Xingyu Chen</strong>,
-              <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
-              <a href="https://jun.engin.umich.edu/">Jun Gao</a>,
-              <a href="https://apchenstu.github.io/">Anpei Chen</a>
-              <br >
-              arXiv, 2026
-              <br>
-              <a href="https://kevinxu02.github.io/r3-site/">project page</a> /
-              <a href="https://arxiv.org/abs/2605.26519">arXiv</a> /
-              <a href="https://github.com/KevinXu02/R3">code</a>
-              <p></p>
-              <p>
-                Pairwise poses are predicted with confidence and assembled into trajectories, reshaping the scaling curve to match 1B baselines with a 0.3B model.
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://kevinxu02.github.io/r3-site/"><i>R</i><sup>3</sup>: 3D Reconstruction via Relative Regression</a></h3>
+              <p class="authors">
+                <a href="https://scholar.google.com/citations?user=lrQz7-sAAAAJ">Congrong Xu</a>,
+                <a href="https://gaohchen.github.io/">Huachen Gao</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
+                <a href="https://jun.engin.umich.edu/">Jun Gao</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen</a>
               </p>
-            </td>
-          </tr>
-
-          <tr onmouseout="globalsplat_stop()" onmouseover="globalsplat_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one" style="display:flex;align-items:center;justify-content:center;overflow:hidden;">
-                <div class="two" id='globalsplat_image' style="top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><video style="width:100%;height:100%;object-fit:contain;" muted autoplay loop>
-                  <source src="img/globalSplat.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/globalSplat.jpg' style="width:100%;height:100%;object-fit:contain;" alt="GlobalSplat">
-              </div>
-              <script type="text/javascript">
-                function globalsplat_start() {
-                  document.getElementById('globalsplat_image').style.opacity = "1";
-                }
-
-                function globalsplat_stop() {
-                  document.getElementById('globalsplat_image').style.opacity = "0";
-                }
-                globalsplat_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://r-itk.github.io/globalsplat/">
-                <papertitle>GlobalSplat: Efficient Feed-Forward 3D Gaussian Splatting via Global Scene Tokens</papertitle>
-              </a>
-              <br>
-              <a href="https://x.com/ItkRoni">Roni Itkin</a>,
-              <a href="https://www.linkedin.com/in/noam-issachar-659b751b7/">Noam Issachar</a>,
-              <a href="https://www.linkedin.com/in/ykeypur">Yehonatan Keypur</a>,
-              <strong>Xingyu Chen</strong>,
-              <a href="https://apchenstu.github.io/">Anpei Chen</a>,
-              <a href="https://sagiebenaim.github.io/">Sagie Benaim</a>
-              <br >
-              European Conference on Computer Vision (<strong>ECCV</strong>), 2026
-              <br>
-              <a href="https://r-itk.github.io/globalsplat/">project page</a> /
-              <a href="http://arxiv.org/abs/2604.15284">arXiv</a>
-              <p></p>
-              <p>
-                A global scene tokenizer that moves beyond pixel-wise redundant tokens.
+              <p class="venue">arXiv, 2026</p>
+              <p class="paper-links">
+                <a href="https://kevinxu02.github.io/r3-site/">project page</a> /
+                <a href="https://arxiv.org/abs/2605.26519">arXiv</a> /
+                <a href="https://github.com/KevinXu02/R3">code</a>
               </p>
-                
-            </td>
-          </tr> 
+            <p class="summary">Assembles confidence-guided pairwise poses into trajectories, enabling a 0.3B model to match 1B baselines.</p>
+            </div>
+          </article>
 
-          <tr onmouseout="motion3to4_stop()" onmouseover="motion3to4_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one" style="display:flex;align-items:center;justify-content:center;overflow:hidden;">
-                <div class="two" id='motion3to4_image' style="top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><video style="width:100%;height:100%;object-fit:contain;" muted autoplay loop>
-                  <source src="img/motion3to4.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/motion3to4.jpg' width="160">
-              </div>
-              <script type="text/javascript">
-                function motion3to4_start() {
-                  document.getElementById('motion3to4_image').style.opacity = "1";
-                }
-
-                function motion3to4_stop() {
-                  document.getElementById('motion3to4_image').style.opacity = "0";
-                }
-                motion3to4_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://motion3-to-4.github.io/">
-                <papertitle>Motion 3-to-4: 3D Motion Reconstruction for 4D Synthesis</papertitle>
-              </a>
-              <br>
-              <a href="https://hyuanchen.github.io/">Hongyuan Chen</a>,
-              <strong>Xingyu Chen</strong>,
-              <a href="https://youjiazhang.github.io/">Youjia Zhang</a>,
-              <a href="https://zexiangxu.github.io/">Zexiang Xu</a>,
-              <a href="https://apchenstu.github.io/">Anpei Chen†</a>,
-              <br >
-              IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2026
-              <br>
-              <a href="https://motion3-to-4.github.io/">project page</a> /
-              <a href="https://arxiv.org/abs/2601.14253">arXiv</a> /
-              <a href="https://github.com/Inception3D/Motion324">code</a>
-              <!-- <p></p> -->
-              <p>
-              <!-- <br> -->
-                Synthesising 4D dynamic objects from single monocular video.
-              <!-- <br> -->
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://r-itk.github.io/globalsplat/" aria-label="GlobalSplat project page">
+              <img src="img/globalSplat.jpg" alt="GlobalSplat preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/globalSplat.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://r-itk.github.io/globalsplat/">GlobalSplat: Efficient Feed-Forward 3D Gaussian Splatting via Global Scene Tokens</a></h3>
+              <p class="authors">
+                <a href="https://x.com/ItkRoni">Roni Itkin</a>,
+                <a href="https://www.linkedin.com/in/noam-issachar-659b751b7/">Noam Issachar</a>,
+                <a href="https://www.linkedin.com/in/ykeypur">Yehonatan Keypur</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://apchenstu.github.io/">Anpei Chen</a>,
+                <a href="https://sagiebenaim.github.io/">Sagie Benaim</a>
               </p>
-                
-            </td>
-          </tr> 
+              <p class="venue">European Conference on Computer Vision (ECCV), 2026</p>
+              <p class="paper-links">
+                <a href="https://r-itk.github.io/globalsplat/">project page</a> /
+                <a href="http://arxiv.org/abs/2604.15284">arXiv</a>
+              </p>
+              <p class="summary">A global scene tokenizer that moves beyond pixel-wise redundant tokens.</p>
+            </div>
+          </article>
 
-          <tr class="paper-highlight" onmouseout="ttt3r_stop()" onmouseover="ttt3r_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one" style="display:flex;align-items:center;justify-content:center;overflow:hidden;">
-                <div class="two" id='ttt3r_image' style="top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><video style="width:100%;height:100%;object-fit:contain;" muted autoplay loop>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-motion media-contain" href="https://motion3-to-4.github.io/" aria-label="Motion 3-to-4 project page">
+              <img src="img/motion3to4.jpg" alt="Motion 3-to-4 preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/motion3to4.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://motion3-to-4.github.io/">Motion 3-to-4: 3D Motion Reconstruction for 4D Synthesis</a></h3>
+              <p class="authors">
+                <a href="https://hyuanchen.github.io/">Hongyuan Chen</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://youjiazhang.github.io/">Youjia Zhang</a>,
+                <a href="https://zexiangxu.github.io/">Zexiang Xu</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen†</a>
+              </p>
+              <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</p>
+              <p class="paper-links">
+                <a href="https://motion3-to-4.github.io/">project page</a> /
+                <a href="https://arxiv.org/abs/2601.14253">arXiv</a> /
+                <a href="https://github.com/Inception3D/Motion324">code</a>
+              </p>
+              <p class="summary">Synthesising 4D dynamic objects from single monocular video.</p>
+            </div>
+          </article>
+
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-ttt3r media-contain" href="https://rover-xingyu.github.io/TTT3R" aria-label="TTT3R project page">
+              <img src="img/ttt3r.jpg" alt="TTT3R preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/ttt3r.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/ttt3r.jpg' width="160">
-              </div>
-              <script type="text/javascript">
-                function ttt3r_start() {
-                  document.getElementById('ttt3r_image').style.opacity = "1";
-                }
-  
-                function ttt3r_stop() {
-                  document.getElementById('ttt3r_image').style.opacity = "0";
-                }
-                ttt3r_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://rover-xingyu.github.io/TTT3R">
-                <img src="img/ttt3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;">
-                <papertitle>TTT3R: 3D Reconstruction as Test-Time Training</papertitle>
-              </a>
-              <br>
-              <strong>Xingyu Chen</strong>,
-              <a href="https://fanegg.github.io/">Yue Chen</a>,
-              <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
-              <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
-              <a href="https://apchenstu.github.io/">Anpei Chen†</a>
-              <br >
-              International Conference on Learning Representations (<strong>ICLR</strong>), 2026
-              <br>
-              <span class="highlight">China3DV 2026 Top 5 Paper</span>
-              <br>
-              <a href="https://rover-xingyu.github.io/TTT3R">project page</a> /
-              <a href="https://arxiv.org/abs/2509.26645">arXiv</a> /
-              <a href="https://github.com/Inception3D/TTT3R">code</a>
-              <p></p>
-              <p>
-                A simple state update rule to enhance length generalization for CUT3R.
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3>
+                <a href="https://rover-xingyu.github.io/TTT3R">
+                  <img class="paper-icon" src="img/ttt3r_icon.png" alt="" aria-hidden="true">
+                  TTT3R: 3D Reconstruction as Test-Time Training
+                </a>
+              </h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
+                <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen†</a>
               </p>
-                
-            </td>
-          </tr> 
-
-
-
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
-        <tr class="paper-highlight" onmouseout="human3r_stop()" onmouseover="human3r_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='human3r_image'><video width=100% height=100%  muted autoplay loop>
-              <source src="img/human3r.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/human3r.jpg' width="160">
+              <p class="venue">International Conference on Learning Representations (ICLR), 2026</p>
+              <p class="award">China3DV 2026 Top 5 Paper</p>
+              <p class="paper-links">
+                <a href="https://rover-xingyu.github.io/TTT3R">project page</a> /
+                <a href="https://arxiv.org/abs/2509.26645">arXiv</a> /
+                <a href="https://github.com/Inception3D/TTT3R">code</a>
+              </p>
+              <p class="summary">A simple state update rule to enhance length generalization for CUT3R.</p>
             </div>
-            <script type="text/javascript">
-              function human3r_start() {
-                document.getElementById('human3r_image').style.opacity = "1";
-              }
+          </article>
 
-              function human3r_stop() {
-                document.getElementById('human3r_image').style.opacity = "0";
-              }
-              human3r_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://fanegg.github.io/Human3R/">
-              <img src="img/human3r_icon.png" style="height:20px; vertical-align:bottom; margin-right:0px;">
-              <papertitle>Human3R: Everyone Everywhere All at Once</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-human3r media-contain" href="https://fanegg.github.io/Human3R/" aria-label="Human3R project page">
+              <img src="img/human3r.jpg" alt="Human3R preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/human3r.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <a href="https://fanegg.github.io/">Yue Chen</a>,
-            <strong>Xingyu Chen</strong>,
-            <a href="https://yuxuan-xue.com/">Yuxuan Xue</a>,
-            <a href="https://apchenstu.github.io/">Anpei Chen</a>,
-            <a href="https://xiuyuliang.cn/">Yuliang Xiu†</a>,
-            <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>
-            <br >
-            International Conference on Learning Representations (<strong>ICLR</strong>), 2026
-            <br>
-            <a href="https://fanegg.github.io/Human3R/">project page</a> /
-            <a href="https://arxiv.org/abs/2510.06219">arXiv</a> /
-            <a href="https://github.com/fanegg/Human3R">code</a> /
-            <a href="https://fanegg.github.io/Human3R/interactive.html">interactive demo</a>
-            <p></p>
-            <p>
-              Online human-scene reconstruction in One model, One stage.
-            </p>
-              
-          </td>
-        </tr> 
-
-
-
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20" >
-        <tr class="paper-highlight" onmouseout="easi3r_stop()" onmouseover="easi3r_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='easi3r_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/Easi3R.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/Easi3R.jpg' width="160">
+            <div class="paper-content">
+              <h3>
+                <a href="https://fanegg.github.io/Human3R/">
+                  <img class="paper-icon" src="img/human3r_icon.png" alt="" aria-hidden="true">
+                  Human3R: Everyone Everywhere All at Once
+                </a>
+              </h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://yuxuan-xue.com/">Yuxuan Xue</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen</a>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu†</a>,
+                <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>
+              </p>
+              <p class="venue">International Conference on Learning Representations (ICLR), 2026</p>
+              <p class="paper-links">
+                <a href="https://fanegg.github.io/Human3R/">project page</a> /
+                <a href="https://arxiv.org/abs/2510.06219">arXiv</a> /
+                <a href="https://github.com/fanegg/Human3R">code</a> /
+                <a href="https://fanegg.github.io/Human3R/interactive.html">interactive demo</a>
+              </p>
+              <p class="summary">Online human-scene reconstruction in One model, One stage.</p>
             </div>
-            <script type="text/javascript">
-              function easi3r_start() {
-                document.getElementById('easi3r_image').style.opacity = "1";
-              }
+          </article>
 
-              function easi3r_stop() {
-                document.getElementById('easi3r_image').style.opacity = "0";
-              }
-              easi3r_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://easi3r.github.io/">
-              <papertitle>🦣Easi3R: Estimating Disentangled Motion from DUSt3R Without Training</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://easi3r.github.io/" aria-label="Easi3R project page">
+              <img src="img/Easi3R.jpg" alt="Easi3R preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/Easi3R.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <strong>Xingyu Chen</strong>,
-            <a href="https://fanegg.github.io/">Yue Chen</a>,
-            <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
-            <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
-            <a href="https://apchenstu.github.io/">Anpei Chen†</a>
-            <br >
-            IEEE/CVF International Conference on Computer Vision (<strong>ICCV</strong>), 2025
-            <br>
-            <a href="https://easi3r.github.io/">project page</a> /
-            <a href="https://arxiv.org/abs/2503.24391">arXiv</a> /
-            <a href="https://github.com/Inception3D/Easi3R">code</a> /
-            <a href="https://easi3r.github.io/interactive.html">interactive demo</a>
-            <p></p>
-            <p>
-              <!-- A simple training-free approach adapting DUSt3R for dynamic scenes. -->
-              Easi3R adapts DUSt3R for 4D reconstruction by disentangling and repurposing its attention maps, making 4D reconstruction easier than ever!
-            </p>
-              
-          </td>
-        </tr> 
-        
-        <tr class="paper-highlight" onmouseout="feat2gs_stop()" onmouseover="feat2gs_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='feat2gs_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/feat2gs.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/feat2gs.jpg' width="160">
+            <div class="paper-content">
+              <h3><a href="https://easi3r.github.io/">🦣Easi3R: Estimating Disentangled Motion from DUSt3R Without Training</a></h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>,
+                <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen†</a>
+              </p>
+              <p class="venue">IEEE/CVF International Conference on Computer Vision (ICCV), 2025</p>
+              <p class="paper-links">
+                <a href="https://easi3r.github.io/">project page</a> /
+                <a href="https://arxiv.org/abs/2503.24391">arXiv</a> /
+                <a href="https://github.com/Inception3D/Easi3R">code</a> /
+                <a href="https://easi3r.github.io/interactive.html">interactive demo</a>
+              </p>
+            <p class="summary">Disentangles DUSt3R attention maps and repurposes them for training-free 4D reconstruction.</p>
             </div>
-            <script type="text/javascript">
-              function feat2gs_start() {
-                document.getElementById('feat2gs_image').style.opacity = "1";
-              }
+          </article>
 
-              function feat2gs_stop() {
-                document.getElementById('feat2gs_image').style.opacity = "0";
-              }
-              feat2gs_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://fanegg.github.io/Feat2GS/">
-              <papertitle>Feat2GS: Probing Visual Foundation Models with Gaussian Splatting</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-feat2gs media-contain" href="https://fanegg.github.io/Feat2GS/" aria-label="Feat2GS project page">
+              <img src="img/feat2gs.jpg" alt="Feat2GS preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/feat2gs.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <a href="https://fanegg.github.io/">Yue Chen</a>,
-            <strong>Xingyu Chen</strong>,
-            <a href="https://apchenstu.github.io/">Anpei Chen</a>,
-            <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>,
-            <a href="https://xiuyuliang.cn/">Yuliang Xiu†</a>
-            <br >
-            IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2025
-            <br>
-            <a href="https://fanegg.github.io/Feat2GS/">project page</a> /
-            <a href="https://arxiv.org/abs/2412.09606">arXiv</a> /
-            <a href="https://youtu.be/4fT5lzcAJqo">video</a> /
-            <a href="https://github.com/fanegg/Feat2GS">code</a> /
-            <a href="https://huggingface.co/spaces/endless-ai/Feat2GS">demo</a> /
-            <a href="https://fanegg.github.io/feat2gs_gallery.html">gallery</a>
-            <p></p>
-            <p>A unified framework to probe "<i>texture and geometry awareness</i>" of visual foundation models. Novel view synthesis serves as an effective proxy for 3D evaluation.</p>
-              
-          </td>
-        </tr> 
-
-        <tr onmouseout="l2g_stop()" onmouseover="l2g_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='l2g_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/l2g.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/l2g.jpg' width="160">
+            <div class="paper-content">
+              <h3><a href="https://fanegg.github.io/Feat2GS/">Feat2GS: Probing Visual Foundation Models with Gaussian Splatting</a></h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://apchenstu.github.io/">Anpei Chen</a>,
+                <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu†</a>
+              </p>
+              <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025</p>
+              <p class="paper-links">
+                <a href="https://fanegg.github.io/Feat2GS/">project page</a> /
+                <a href="https://arxiv.org/abs/2412.09606">arXiv</a> /
+                <a href="https://youtu.be/4fT5lzcAJqo">video</a> /
+                <a href="https://github.com/fanegg/Feat2GS">code</a> /
+                <a href="https://huggingface.co/spaces/endless-ai/Feat2GS">demo</a> /
+                <a href="https://fanegg.github.io/feat2gs_gallery.html">gallery</a>
+              </p>
+              <p class="summary">Uses novel-view synthesis to probe texture and geometry awareness in visual foundation models.</p>
             </div>
-            <script type="text/javascript">
-              function l2g_start() {
-                document.getElementById('l2g_image').style.opacity = "1";
-              }
-        
-              function l2g_stop() {
-                document.getElementById('l2g_image').style.opacity = "0";
-              }
-              l2g_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/L2G-NeRF/">
-              <papertitle>L2G-NeRF: Local-to-Global Registration for Bundle-Adjusting Neural Radiance Fields</papertitle>
-            </a>
-            <br>
-            <a href="https://fanegg.github.io/">Yue Chen*</a>,
-            <strong>Xingyu Chen*⚑</strong>,
-            <a href="https://xuanwangvc.github.io/">Xuan Wang†</a>,
-            <a href="https://qzhang-cv.github.io/">Qi Zhang</a>,
-            <a href="https://yuguo-xjtu.github.io/">Yu Guo†</a>,
-            <a href="https://scholar.google.com/citations?user=4oXBp9UAAAAJ&hl=en">Ying Shan</a>,
-            <a href="https://scholar.google.com/citations?hl=zh-CN&user=uU2JTpUAAAAJ&view_op=list_works">Fei Wang</a>
-            <br>
-            IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2023
-            <br>
-            <a href="https://rover-xingyu.github.io/L2G-NeRF/">project page</a> /
-            <a href="https://arxiv.org/pdf/2211.11505.pdf">arXiv</a> /
-            <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Chen_Local-to-Global_Registration_for_Bundle-Adjusting_Neural_Radiance_Fields_CVPR_2023_paper.pdf">paper</a> /
-            <a href="https://github.com/rover-xingyu/L2G-NeRF">code</a> /
-            <a href="https://openaccess.thecvf.com/content/CVPR2023/supplemental/Chen_Local-to-Global_Registration_for_CVPR_2023_supplemental.pdf">supplementary</a> /
-            <a href="https://youtu.be/y8XP9Umt6Mw">video</a> /
-            <a href="https://rover-xingyu.github.io/L2G-NeRF/files/l2gnerf_poster.pdf">poster</a>
-            <p></p>
-            <p>
-              We combine local and global alignment via differentiable parameter estimation solvers to achieve robust bundle-adjusting Neural Radiance Fields. 
-            </p>
-          </td>
-        </tr> 
+          </article>
 
-          <tr onmouseout="uv_stop()" onmouseover="uv_start()">
-            <td style="padding:20px;width:25%;vertical-align:middle">
-              <div class="one">
-                <div class="two" id='uv_image'><video  width=100% height=100% muted autoplay loop>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://rover-xingyu.github.io/L2G-NeRF/" aria-label="L2G-NeRF project page">
+              <img src="img/l2g.jpg" alt="L2G-NeRF preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/l2g.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://rover-xingyu.github.io/L2G-NeRF/">L2G-NeRF: Local-to-Global Registration for Bundle-Adjusting Neural Radiance Fields</a></h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen*</a>,
+                <strong>Xingyu Chen*⚑</strong>,
+                <a href="https://xuanwangvc.github.io/">Xuan Wang†</a>,
+                <a href="https://qzhang-cv.github.io/">Qi Zhang</a>,
+                <a href="https://yuguo-xjtu.github.io/">Yu Guo†</a>,
+                <a href="https://scholar.google.com/citations?user=4oXBp9UAAAAJ&hl=en">Ying Shan</a>,
+                <a href="https://scholar.google.com/citations?hl=zh-CN&user=uU2JTpUAAAAJ&view_op=list_works">Fei Wang</a>
+              </p>
+              <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023</p>
+              <p class="paper-links">
+                <a href="https://rover-xingyu.github.io/L2G-NeRF/">project page</a> /
+                <a href="https://arxiv.org/pdf/2211.11505.pdf">arXiv</a> /
+                <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Chen_Local-to-Global_Registration_for_Bundle-Adjusting_Neural_Radiance_Fields_CVPR_2023_paper.pdf">paper</a> /
+                <a href="https://github.com/rover-xingyu/L2G-NeRF">code</a> /
+                <a href="https://openaccess.thecvf.com/content/CVPR2023/supplemental/Chen_Local-to-Global_Registration_for_CVPR_2023_supplemental.pdf">supplementary</a> /
+                <a href="https://youtu.be/y8XP9Umt6Mw">video</a> /
+                <a href="https://rover-xingyu.github.io/L2G-NeRF/files/l2gnerf_poster.pdf">poster</a>
+              </p>
+            <p class="summary">Couples local and global alignment with differentiable solvers for robust bundle-adjusting NeRF.</p>
+            </div>
+          </article>
+
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://fanegg.github.io/UV-Volumes/" aria-label="UV Volumes project page">
+              <img src="img/retexture.png" alt="UV Volumes preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/uv_volume.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-                </video></div>
-                <img src='img/retexture.png' width="160">
-              </div>
-              <script type="text/javascript">
-                function uv_start() {
-                  document.getElementById('uv_image').style.opacity = "1";
-                }
-          
-                function uv_stop() {
-                  document.getElementById('uv_image').style.opacity = "0";
-                }
-                uv_stop()
-              </script>
-            </td>
-            <td style="padding:20px;width:75%;vertical-align:middle">
-              <a href="https://fanegg.github.io/UV-Volumes/">
-                <papertitle>UV Volumes for Real-time Rendering of Editable Free-view Human Performance</papertitle>
-              </a>
-              <br>
-              <a href="https://fanegg.github.io/">Yue Chen*</a>,
-              <a href="https://xuanwangvc.github.io/">Xuan Wang*</a>,
-              <strong>Xingyu Chen</strong>,
-              <a href="https://qzhang-cv.github.io/">Qi Zhang</a>,
-              <a href="https://xiaoyu258.github.io/">Xiaoyu Li</a>,
-              <a href="https://yuguo-xjtu.github.io/">Yu Guo†</a>,
-              <a href="https://juewang725.github.io/">Jue Wang</a>,
-              <a href="https://scholar.google.com/citations?hl=zh-CN&user=uU2JTpUAAAAJ&view_op=list_works">Fei Wang</a>
-              <br>
-              IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2023
-              <br>
-              <a href="https://fanegg.github.io/UV-Volumes/">project page</a> /
-              <a href="https://arxiv.org/pdf/2203.14402.pdf">arXiv</a> /
-              <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Chen_UV_Volumes_for_Real-Time_Rendering_of_Editable_Free-View_Human_Performance_CVPR_2023_paper.pdf">paper</a> /
-              <a href="https://github.com/fanegg/UV-Volumes">code</a> /
-              <a href="https://openaccess.thecvf.com/content/CVPR2023/supplemental/Chen_UV_Volumes_for_CVPR_2023_supplemental.pdf">supplementary</a> /
-              <a href="https://youtu.be/JftQnXLMmPc">video</a> /
-              <a href="https://fanegg.github.io/UV-Volumes/files/uvvolumes_poster.pdf">poster</a>
-              <p></p>
-              <p> We separate high-frequency human appearance from 3D volume and encode them into a 2D texture, which enables real-time rendering and retexturing.
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://fanegg.github.io/UV-Volumes/">UV Volumes for Real-time Rendering of Editable Free-view Human Performance</a></h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen*</a>,
+                <a href="https://xuanwangvc.github.io/">Xuan Wang*</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://qzhang-cv.github.io/">Qi Zhang</a>,
+                <a href="https://xiaoyu258.github.io/">Xiaoyu Li</a>,
+                <a href="https://yuguo-xjtu.github.io/">Yu Guo†</a>,
+                <a href="https://juewang725.github.io/">Jue Wang</a>,
+                <a href="https://scholar.google.com/citations?hl=zh-CN&user=uU2JTpUAAAAJ&view_op=list_works">Fei Wang</a>
               </p>
-            </td>
-          </tr> 
-      
-        <tr onmouseout="PROCA_stop()" onmouseover="PROCA_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='PROCA_image'>
-                <img src='img/proca2.jpg' width="160">
-              </div>
-              <img src='img/proca1.jpg' width="160">
+              <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023</p>
+              <p class="paper-links">
+                <a href="https://fanegg.github.io/UV-Volumes/">project page</a> /
+                <a href="https://arxiv.org/pdf/2203.14402.pdf">arXiv</a> /
+                <a href="https://openaccess.thecvf.com/content/CVPR2023/papers/Chen_UV_Volumes_for_Real-Time_Rendering_of_Editable_Free-View_Human_Performance_CVPR_2023_paper.pdf">paper</a> /
+                <a href="https://github.com/fanegg/UV-Volumes">code</a> /
+                <a href="https://openaccess.thecvf.com/content/CVPR2023/supplemental/Chen_UV_Volumes_for_CVPR_2023_supplemental.pdf">supplementary</a> /
+                <a href="https://youtu.be/JftQnXLMmPc">video</a> /
+                <a href="https://fanegg.github.io/UV-Volumes/files/uvvolumes_poster.pdf">poster</a>
+              </p>
+            <p class="summary">Separates high-frequency human appearance from 3D volume and encodes it as 2D textures for real-time rendering and retexturing.</p>
             </div>
-            <script type="text/javascript">
-              function PROCA_start() {
-                document.getElementById('PROCA_image').style.opacity = "1";
-              }
-        
-              function PROCA_stop() {
-                document.getElementById('PROCA_image').style.opacity = "0";
-              }
-              PROCA_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://github.com/rover-xingyu/PROCA">
-              <papertitle>PROCA: Place Recognition under Occlusion and Changing Appearance via Disentangled Representations</papertitle>
+          </article>
+
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://github.com/rover-xingyu/PROCA" aria-label="PROCA repository">
+              <img src="img/proca1.jpg" alt="PROCA preview">
+              <img class="media-hover" src="img/proca2.jpg" alt="" aria-hidden="true">
             </a>
-            <br>
-            <a href="https://fanegg.github.io/">Yue Chen</a>,
-            <strong>Xingyu Chen†⚑</strong>,
-            <a href="https://yicen-research.webador.com/">Yicen Li</a>
-            <br>
-            IEEE International Conference on Robotics and Automation (<strong>ICRA</strong>), 2023
-            <br>
-            <a href="https://arxiv.org/pdf/2211.11439.pdf">arXiv</a> /
-            <a href="https://ieeexplore.ieee.org/abstract/document/10160506">paper</a> /
-            <a href="https://github.com/rover-xingyu/PROCA">code</a> /
-            <a href="https://www.youtube.com/watch?v=W_tol4aHIQk">video</a> /
-            <a href="https://fanegg.github.io/PROCA/PROCA_poster.pdf">poster</a>
-            <p></p>
-            <p>
-              We decompose the image representation into place, appearance, and occlusion code and use the place code as a descriptor to retrieve images.
-            </p>
-          </td>
-        </tr>
-    
-        <tr onmouseout="bpnpl_stop()" onmouseover="bpnpl_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='bpnpl_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/bpnpl.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/bpnpl.png' width="160">
+            <div class="paper-content">
+              <h3><a href="https://github.com/rover-xingyu/PROCA">PROCA: Place Recognition under Occlusion and Changing Appearance via Disentangled Representations</a></h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <strong>Xingyu Chen†⚑</strong>,
+                <a href="https://yicen-research.webador.com/">Yicen Li</a>
+              </p>
+              <p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2023</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/pdf/2211.11439.pdf">arXiv</a> /
+                <a href="https://ieeexplore.ieee.org/abstract/document/10160506">paper</a> /
+                <a href="https://github.com/rover-xingyu/PROCA">code</a> /
+                <a href="https://www.youtube.com/watch?v=W_tol4aHIQk">video</a> /
+                <a href="https://fanegg.github.io/PROCA/PROCA_poster.pdf">poster</a>
+              </p>
+              <p class="summary">Disentangles place, appearance, and occlusion factors, then uses the place code as a retrieval descriptor.</p>
             </div>
-            <script type="text/javascript">
-              function bpnpl_start() {
-                document.getElementById('bpnpl_image').style.opacity = "1";
-              }
+          </article>
 
-              function bpnpl_stop() {
-                document.getElementById('bpnpl_image').style.opacity = "0";
-              }
-              bpnpl_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://arxiv.org/pdf/2210.04543.pdf">
-              <papertitle>Sparse Semantic Map-Based Monocular Localization in Traffic Scenes Using Learned 2D-3D Point-Line Correspondences</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-bpnpl media-contain" href="https://arxiv.org/pdf/2210.04543.pdf" aria-label="Sparse semantic map localization paper">
+              <img src="img/bpnpl.png" alt="Sparse semantic map localization preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/bpnpl.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <strong>Xingyu Chen</strong>,
-            <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
-            <a href="https://gr.xjtu.edu.cn/en/web/pangsm/4">Shanmin Pang</a>
-            <br>
-            IEEE Robotics and Automation Letters (<strong>RA-L</strong>), 2022
-            <br>
-            <a href="https://arxiv.org/pdf/2210.04543.pdf">arXiv</a> /
-            <a href="https://ieeexplore.ieee.org/document/9895296">paper</a> 
-            <p></p>
-            <p>
-              Given a sparse semantic map (e.g., pole lines, traffic sign midpoints), we estimate camera poses by learning 2D-3D point-line correspondences.
-            </p>
-          </td>
-        </tr> 
-    
-        <tr onmouseout="hanerf_stop()" onmouseover="hanerf_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='hanerf_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/video-teaser_crop.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/teaser.png' width="160">
+            <div class="paper-content">
+              <h3><a href="https://arxiv.org/pdf/2210.04543.pdf">Sparse Semantic Map-Based Monocular Localization in Traffic Scenes Using Learned 2D-3D Point-Line Correspondences</a></h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
+                <a href="https://gr.xjtu.edu.cn/en/web/pangsm/4">Shanmin Pang</a>
+              </p>
+              <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2022</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/pdf/2210.04543.pdf">arXiv</a> /
+                <a href="https://ieeexplore.ieee.org/document/9895296">paper</a>
+              </p>
+              <p class="summary">Estimates camera poses from sparse semantic maps through learned 2D-3D point-line correspondences.</p>
             </div>
-            <script type="text/javascript">
-              function hanerf_start() {
-                document.getElementById('hanerf_image').style.opacity = "1";
-              }
+          </article>
 
-              function hanerf_stop() {
-                document.getElementById('hanerf_image').style.opacity = "0";
-              }
-              hanerf_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/Ha-NeRF/">
-              <papertitle>Ha-NeRF&#x1F606: Hallucinated Neural Radiance Fields in the Wild</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://rover-xingyu.github.io/Ha-NeRF/" aria-label="Ha-NeRF project page">
+              <img src="img/teaser.png" alt="Ha-NeRF preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/video-teaser_crop.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <strong>Xingyu Chen</strong>,
-            <a href="https://qzhang-cv.github.io/">Qi Zhang†</a>,
-            <a href="https://xiaoyu258.github.io/">Xiaoyu Li</a>,
-            <a href="https://fanegg.github.io/">Yue Chen</a>,
-            <a href="https://scholar.google.com/citations?user=PhkrqioAAAAJ&hl=en">Ying Feng</a>,
-            <a href="https://xuanwangvc.github.io/">Xuan Wang</a>,
-            <a href="https://juewang725.github.io/">Jue Wang</a>
-            <br>
-            IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2022
-            <br>
-            <a href="https://rover-xingyu.github.io/Ha-NeRF/">project page</a> /
-            <a href="https://arxiv.org/pdf/2111.15246.pdf">arXiv</a> /
-            <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_Hallucinated_Neural_Radiance_Fields_in_the_Wild_CVPR_2022_paper.pdf">paper</a> /
-            <a href="https://rover-xingyu.github.io/Ha-NeRF/files/Ha_NeRF_CVPR_2022_supp.pdf">supplementary</a> /
-            <a href="https://github.com/rover-xingyu/Ha-NeRF">code</a> /
-            <a href="https://www.youtube.com/watch?v=Qrz0gfcTdQs">video</a> /
-            <a href="https://rover-xingyu.github.io/Ha-NeRF/files/Ha_NeRF_poster.pdf">poster</a>
-            <p></p>
-            <p>
-              We recover NeRF from tourism images with variable appearance and occlusions, 
-              and consistently render free-occlusion views with hallucinated appearances.
-            </p>
-          </td>
-        </tr>
-
-        <!-- rdsslam -->
-        <tr onmouseout="rds_stop()" onmouseover="rds_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='rds_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/rds-slam_cccc.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/rds-slam2.png' width="160">
+            <div class="paper-content">
+              <h3><a href="https://rover-xingyu.github.io/Ha-NeRF/">Ha-NeRF&#x1F606;: Hallucinated Neural Radiance Fields in the Wild</a></h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://qzhang-cv.github.io/">Qi Zhang†</a>,
+                <a href="https://xiaoyu258.github.io/">Xiaoyu Li</a>,
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <a href="https://scholar.google.com/citations?user=PhkrqioAAAAJ&hl=en">Ying Feng</a>,
+                <a href="https://xuanwangvc.github.io/">Xuan Wang</a>,
+                <a href="https://juewang725.github.io/">Jue Wang</a>
+              </p>
+              <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2022</p>
+              <p class="paper-links">
+                <a href="https://rover-xingyu.github.io/Ha-NeRF/">project page</a> /
+                <a href="https://arxiv.org/pdf/2111.15246.pdf">arXiv</a> /
+                <a href="https://openaccess.thecvf.com/content/CVPR2022/papers/Chen_Hallucinated_Neural_Radiance_Fields_in_the_Wild_CVPR_2022_paper.pdf">paper</a> /
+                <a href="https://rover-xingyu.github.io/Ha-NeRF/files/Ha_NeRF_CVPR_2022_supp.pdf">supplementary</a> /
+                <a href="https://github.com/rover-xingyu/Ha-NeRF">code</a> /
+                <a href="https://www.youtube.com/watch?v=Qrz0gfcTdQs">video</a> /
+                <a href="https://rover-xingyu.github.io/Ha-NeRF/files/Ha_NeRF_poster.pdf">poster</a>
+              </p>
+            <p class="summary">Recovers NeRF from tourist photos with variable appearance and occlusions, enabling occlusion-free renderings with hallucinated appearance.</p>
             </div>
-            <script type="text/javascript">
-              function rds_start() {
-                document.getElementById('rds_image').style.opacity = "1";
-              }
+          </article>
 
-              function rds_stop() {
-                document.getElementById('rds_image').style.opacity = "0";
-              }
-              rds_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://arxiv.org/pdf/2210.04562.pdf">
-              <papertitle>Using Detection, Tracking and Prediction in Visual SLAM to Achieve Real-time Semantic Mapping of Dynamic Scenarios</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://arxiv.org/pdf/2210.04562.pdf" aria-label="Real-time semantic mapping paper">
+              <img src="img/rds-slam2.png" alt="RDS-SLAM preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/rds-slam_cccc.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <strong>Xingyu Chen</strong>,
-            <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
-            <a href="http://www.lotvs.net/JianwuFang/">Jianwu Fang</a>,
-            <a href="https://rover-xingyu.github.io/">Yuxin Pan</a>,
-            <a href="https://scholar.google.com.hk/citations?user=iqMe3p8AAAAJ&hl=zh-CN">Nanning Zheng</a>
-            <br>
-            IEEE Intelligent Vehicles Symposium (<strong>IV</strong>), 2020
-            <br>
-            <a href="https://arxiv.org/pdf/2210.04562.pdf">arXiv</a> /
-            <a href="https://ieeexplore.ieee.org/document/9304693">paper</a>
-            <p></p>
-            <p>
-              Instead of detecting objects in all frames, 
-              we detect only keyframes and embed an efficient prediction mechanism in other frames to find dynamic objects.  
-            </p>
-          </td>
-        </tr>     
-
-        <!-- NCM -->
-        <tr onmouseout="NCM_stop()" onmouseover="NCM_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='NCM_image'><video  width=100% height=100% muted autoplay loop>
-              <source src="img/ICRA2020_web_c.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/ICRA2020_overview.png' width="160">
+            <div class="paper-content">
+              <h3><a href="https://arxiv.org/pdf/2210.04562.pdf">Using Detection, Tracking and Prediction in Visual SLAM to Achieve Real-time Semantic Mapping of Dynamic Scenarios</a></h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
+                <a href="http://www.lotvs.net/JianwuFang/">Jianwu Fang</a>,
+                Yuxin Pan,
+                <a href="https://scholar.google.com.hk/citations?user=iqMe3p8AAAAJ&hl=zh-CN">Nanning Zheng</a>
+              </p>
+              <p class="venue">IEEE Intelligent Vehicles Symposium (IV), 2020</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/pdf/2210.04562.pdf">arXiv</a> /
+                <a href="https://ieeexplore.ieee.org/document/9304693">paper</a>
+              </p>
+              <p class="summary">Detects only keyframes and predicts dynamic objects in remaining frames for efficient semantic mapping.</p>
             </div>
-            <script type="text/javascript">
-              function NCM_start() {
-                document.getElementById('NCM_image').style.opacity = "1";
-              }
+          </article>
 
-              function NCM_stop() {
-                document.getElementById('NCM_image').style.opacity = "0";
-              }
-              NCM_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf">
-              <papertitle>Navigation Command Matching for Vision-based Autonomous Driving</papertitle>
+          <article class="paper">
+            <a class="paper-media media-swap media-wide media-contain" href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf" aria-label="Navigation Command Matching paper">
+              <img src="img/ICRA2020_overview.png" alt="Navigation Command Matching preview">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/ICRA2020_web_c.mp4" type="video/mp4">
+              </video>
             </a>
-            <br>
-            <a href="https://rover-xingyu.github.io/">Yuxin Pan</a>,
-            <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
-            <a href="https://scholar.google.no/citations?user=n4v0ev8AAAAJ&hl=no">Pengfei Zhang</a>,
-            <a href="https://wlouyang.github.io/">Wanli Ouyang</a>,
-            <a href="http://www.lotvs.net/JianwuFang/">Jianwu Fang</a>,
-            <strong>Xingyu Chen</strong>
-            <br>
-            IEEE International Conference on Robotics and Automation (<strong>ICRA</strong>), 2020
-            <br>
-            <a href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf">ResearchGate</a> /
-            <a href="https://ieeexplore.ieee.org/document/9196609">paper</a>
-            <p></p>
-            <p>We propose a navigation command matching model to discriminate actions generated from sub-optimal policies via smooth rewards.</p>
-          </td>
-        </tr>
-      </table>
+            <div class="paper-content">
+              <h3><a href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf">Navigation Command Matching for Vision-based Autonomous Driving</a></h3>
+              <p class="authors">
+                Yuxin Pan,
+                <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
+                <a href="https://scholar.google.no/citations?user=n4v0ev8AAAAJ&hl=no">Pengfei Zhang</a>,
+                <a href="https://wlouyang.github.io/">Wanli Ouyang</a>,
+                <a href="http://www.lotvs.net/JianwuFang/">Jianwu Fang</a>,
+                <strong>Xingyu Chen</strong>
+              </p>
+              <p class="venue">IEEE International Conference on Robotics and Automation (ICRA), 2020</p>
+              <p class="paper-links">
+                <a href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf">ResearchGate</a> /
+                <a href="https://ieeexplore.ieee.org/document/9196609">paper</a>
+              </p>
+              <p class="summary">Matches navigation commands with smooth rewards to discriminate sub-optimal driving actions.</p>
+            </div>
+          </article>
+        </div>
+      </section>
 
+      <section class="section" id="projects">
+        <div class="section-header">
+          <div>
+            <h2>Projects</h2>
+            <p class="section-lede">I am passionate about bridging the physical and digital worlds by building next-generation AR and robotics.</p>
+          </div>
+        </div>
 
-
-      
-    <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <td width="100%" valign="middle">
-          <heading>Projects</heading>
-          <p>
-            I am passionate about bridging the physical and digital worlds by building next-generation AR and robotics.
-          </p>
-        </td>
-      </tr>
-      </table>
-
-      <table width="33%" align="left" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding:20px;vertical-align:middle" onmouseout="kuafu_stop()" onmouseover="kuafu_start()">
-            <div class="one">
-              <div class="two" id='kuafu_image'><video width=100% height=100% muted autoplay loop>
+        <div class="project-grid">
+          <article class="project-card">
+            <a class="media-swap media-contain" href="https://gr.xjtu.edu.cn/en/web/jrxue/xue" aria-label="Kuafu project">
+              <img src="img/kuafu.png" alt="Kuafu autonomous driving platform">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/kuafu.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video></div>
-              <img src='img/kuafu.png' height="160">
-            </div>
-            <script type="text/javascript">
-              function kuafu_start() {
-                document.getElementById('kuafu_image').style.opacity = "1";
-              }
-              function kuafu_stop() {
-                document.getElementById('kuafu_image').style.opacity = "0";
-              }
-              kuafu_stop()
-            </script>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:20px;vertical-align:middle">
-            <a href="https://gr.xjtu.edu.cn/en/web/jrxue/xue">
-              <papertitle>Kuafu (Autonomous Driving)</papertitle>
+              </video>
             </a>
-            <br>
-            <p style="font-size:15px;">GPS-Denied Navigation
-              <br>Intelligent Vehicle Challenge
-              <br>Odometry, Mapping, Localization
-            </p>
-          </td>
-        </tr>
-      </table>
-
-      <table width="33%" align="left" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding:20px;vertical-align:middle" onmouseout="robot_hand_stop()" onmouseover="robot_hand_start()">
-            <div class="one">
-              <div class="two" id='robot_hand_image'><video width=100% height=100% muted autoplay loop>
-                <source src="img/robot_hand.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video></div>
-              <img src='img/robot_hand.png' height="160">
-            </div>
-            <script type="text/javascript">
-              function robot_hand_start() {
-                document.getElementById('robot_hand_image').style.opacity = "1";
-              }
-              function robot_hand_stop() {
-                document.getElementById('robot_hand_image').style.opacity = "0";
-              }
-              robot_hand_stop()
-            </script>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:20px;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/">
-              <papertitle>Robotic Hand</papertitle>
-            </a>
-            <br>
-            <p style="font-size:15px;">Hand gesture recognition
-              <br>Sensor fusion of IMU and BLE
-              <br>Robotic hand controller
-            </p>
-          </td>
-        </tr>
-      </table>
-
-      <table width="33%" align="left" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding:20px;vertical-align:middle" onmouseout="robot_arm_stop()" onmouseover="robot_arm_start()">
-            <div class="one">
-              <div class="two" id='robot_arm_image'><video width=100% height=100% muted autoplay loop>
-                <source src="img/robot_arm.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-              </video></div>
-              <img src='img/robot_arm.jpg' height="160">
-            </div>
-            <script type="text/javascript">
-              function robot_arm_start() {
-                document.getElementById('robot_arm_image').style.opacity = "1";
-              }
-              function robot_arm_stop() {
-                document.getElementById('robot_arm_image').style.opacity = "0";
-              }
-              robot_arm_stop()
-            </script>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:20px;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/">
-              <papertitle>Robotic Arm</papertitle>
-            </a>
-            <br>
-            <p style="font-size:15px;">Teleoperation 
-              <br>Hand gesture recognition
-              <br>Four-bar linkage structure
-            </p>
-          </td>
-        </tr>
-      </table>
-
-      <div style="clear:both;"></div>
-
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td width="100%" valign="middle" style="padding-bottom: 0;">
-            <heading>Talks</heading>
-          </td>
-        </tr>
-      </table>
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <!-- 3dfm_talk -->
-        <tr onmouseout="talk_3dfm_stop()" onmouseover="talk_3dfm_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle;padding-top: 0;">
-            <div class="one"style="display:flex;align-items:center;justify-content:center;overflow:hidden;">
-              <div class="two" id='talk_3dfm_image' style="top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;"><video style="width:100%;height:100%;object-fit:contain;" muted autoplay loop>
-                <img src='img/3dfm_talk.png' width="160">
-              </div>
-              <img src='img/3dfm_talk.png' width="160">
-            </div>
-            <script type="text/javascript">
-              function talk_3dfm_start() {
-                document.getElementById('talk_3dfm_image').style.opacity = "1";
-              }
-
-              function talk_3dfm_stop() {
-                document.getElementById('talk_3dfm_image').style.opacity = "0";
-              }
-              talk_3dfm_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/">
-              <papertitle>三维基础模型的秘密
-              <br> Secrets Behind 3D Foundation Models </papertitle>
-            </a>
-            <br>
-            <strong>Huawei Noah's Ark Lab (Toronto)</strong>, 2025
-            <br>
-            <strong>Tsinghua University</strong>, 2025
-            <br>
-            <p>Unveiling the internal mechanisms and emergent spatial intelligence of 3D foundation models, 
-              Including <a href="https://easi3r.github.io/">Easi3R</a>, <a href="https://rover-xingyu.github.io/TTT3R/">TTT3R</a>, and <a href="https://fanegg.github.io/Human3R/">Human3R</a>.
-            </p>
-          </td>
-        </tr>
-        <!-- infer_talk -->
-        <tr onmouseout="infer_talk_stop()" onmouseover="infer_talk_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle;padding-top: 0;">
-            <div class="one">
-              <div class="two" id='infer_talk_image'><video  width=100% height=100% muted autoplay loop>
-                  <img src='img/talk_inferring.png' width="160">
-                  Your browser does not support the video tag.
-                </video>
-              </div>
-              <img src='img/talk_inferring.png' width="160">
-            </div>
-            <script type="text/javascript">
-              function infer_talk_start() {
-                document.getElementById('infer_talk_image').style.opacity = "1";
-              }
-
-              function infer_talk_stop() {
-                document.getElementById('infer_talk_image').style.opacity = "0";
-              }
-              infer_talk_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://rover-xingyu.github.io/">
-              <papertitle>Inferring the physical world and camera poses from images</papertitle>
-            </a>
-            <br>
-            <strong>ETH Zurich</strong>, 2023
-            <br>
-            <p>Sharing the intuition of dealing with dynamic objects in our previous work and give a prospect of handling the tracking problem via neural fields.
-            </p>
-          </td>
-        </tr> 
-        <!-- HaNeRF_talk -->
-        <tr onmouseout="HaNeRF_talk_stop()" onmouseover="HaNeRF_talk_start()">
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <div class="one">
-              <div class="two" id='HaNeRF_talk_image'><video  width=100% height=100% muted autoplay loop>
-              <img src='img/HaNeRF_talk.png' width="160">
-              Your browser does not support the video tag.
-              </video></div>
-              <img src='img/HaNeRF_talk.png' width="160">
-            </div>
-            <script type="text/javascript">
-              function HaNeRF_talk_start() {
-                document.getElementById('HaNeRF_talk_image').style.opacity = "1";
-              }
-
-              function HaNeRF_talk_stop() {
-                document.getElementById('HaNeRF_talk_image').style.opacity = "0";
-              }
-              HaNeRF_talk_stop()
-            </script>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="https://www.shenlanxueyuan.com/open/course/155">
-              <papertitle>光影幻象：神经辐射场中的时空流转 
-              <br> Neural Radiance Fields for Unconstrained Photo Collections </papertitle>
-            </a>
-            <br>
-            <strong>深蓝学院 (Shenlan College online education)</strong>, 2022
-            <br>
-            <p>Introduction about Neural Radiance Fields (NeRF) for unconstrained photo collections.
-            Including <a href="https://www.matthewtancik.com/nerf">NeRF</a>, <a href="https://nerf-w.github.io/">NeRF in the Wild</a>, and <a href="https://rover-xingyu.github.io/Ha-NeRF/">Ha-NeRF</a>.
-            </p>
-          </td>
-        </tr> 
-      </table>
-
-
-      <!-- Funding & Grants -->
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding-bottom: 18px;">
-            <heading>Funding &amp; Grants</heading>
-            <p style="font-size: 17px; margin: 10px 0 12px 0;">
-              I gratefully acknowledge support from the following programs and organizations.
-            </p>
-            <ul style="font-size: 17px; margin: 0; padding-left: 20px;">
-              <li style="margin-bottom: 10px;">2026: <strong style="font-size: 17px;">Compute Grant</strong>, MiraclePlus &amp; Beijing Haidian Compute Lab.<br>奇绩创坛 &amp; 北京海淀算力实验室算力资助</li>
-              <li>2025: <strong style="font-size: 17px;">Dean's PhD Research Grant</strong>, School of Engineering, Westlake University.<br>西湖大学工学院院长专项博士生项目</li>
+            <h3><a href="https://gr.xjtu.edu.cn/en/web/jrxue/xue">Kuafu (Autonomous Driving)</a></h3>
+            <ul>
+              <li>GPS-Denied Navigation</li>
+              <li>Intelligent Vehicle Challenge</li>
+              <li>
+                <span class="inline-tags">
+                  <span>Odometry</span>
+                  <span>Mapping</span>
+                  <span>Localization</span>
+                </span>
+              </li>
             </ul>
-          </td>
-        </tr>
-      </table>
+          </article>
 
+          <article class="project-card">
+            <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Hand project preview">
+              <img src="img/robot_hand.png" alt="Robotic hand prototype">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/robot_hand.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Robotic Hand</h3>
+            <ul>
+              <li>Hand gesture recognition</li>
+              <li>Multi-sensor fusion</li>
+              <li>Robotic hand controller</li>
+            </ul>
+          </article>
 
-      <!-- Teaching -->
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td width="100%" valign="middle" style="padding-bottom: 0;">
-            <heading>Teaching</heading>
-          </td>
-        </tr>
-      </table>
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding:20px;width:25%;vertical-align:middle">
-            <a href="http://www.inception3d.fun:2026/" style="display:inline-block;">
-              <div style="width:140px;height:70px;background:#1e5f83;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,0.12);padding:8px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
-                <span style="font-size:15px;font-weight:700;line-height:1.1;color:#f4f8fa;display:block;white-space:nowrap;">Machine Learning</span>
-                <span style="font-size:11px;font-weight:400;line-height:1.25;color:#e4eef4;margin-top:8px;">Westlake University</span>
-              </div>
-            </a>
-          </td>
-          <td style="padding:20px;width:75%;vertical-align:middle">
-            <a href="http://www.inception3d.fun:2026/"><papertitle>Machine Learning</papertitle></a> Teaching Assistant, Westlake University
-          </td>
-        </tr>
-      </table>
+          <article class="project-card">
+            <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Arm project preview">
+              <img src="img/robot_arm.jpg" alt="Robotic arm prototype">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
+                <source src="img/robot_arm.mp4" type="video/mp4">
+              </video>
+            </div>
+            <h3>Robotic Arm</h3>
+            <ul>
+              <li>Teleoperation</li>
+              <li>Hand gesture recognition</li>
+              <li>Four-bar linkage structure</li>
+            </ul>
+          </article>
+        </div>
+      </section>
 
-      <!-- Academic Services -->
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-        <tr>
-          <td style="padding-top: 10px;">
-            <heading>Academic Services</heading>
-              <ul style="font-size: 17px;">
-                <li style="margin-bottom: 12px;"><strong style="font-size: 17px;">Area Chair</strong>
-                  <ul style="margin-top: 10px; margin-bottom: 0;">
-                    <li>NeurIPS</li>
-                  </ul>
-                </li>
-                <li><strong style="font-size: 17px;">Outstanding Reviewer</strong>
-                  <ul style="margin-top: 10px;">
-                    <li>Computer Vision: CVPR, ICCV, ECCV, 3DV, TPAMI</li>
-                    <li>Machine Learning: NeurIPS, ICLR, ICML</li>
-                    <li>Robotics: IROS</li>
-                    <li>Graphics: SIGGRAPH, TOG, TVCG</li>
-                  </ul>
-                </li>
-              </ul>
-          </td>
-        </tr>
-      </table>
+      <section class="section" id="talks">
+        <div class="section-header">
+          <div>
+            <h2>Talks</h2>
+          </div>
+        </div>
 
+        <div class="talk-list">
+          <article class="talk-item">
+            <img class="talk-thumb" src="img/3dfm_talk.png" alt="Secrets Behind 3D Foundation Models talk">
+            <div>
+              <h3>
+                三维基础模型的秘密<br>
+                Secrets Behind 3D Foundation Models
+              </h3>
+              <p class="talk-meta"><strong>Huawei Noah's Ark Lab (Toronto)</strong>, 2025</p>
+              <p class="talk-meta"><strong>Tsinghua University</strong>, 2025</p>
+              <p class="summary">
+                Unveiling the internal mechanisms and emergent spatial intelligence of 3D foundation models, including
+                <a href="https://easi3r.github.io/">Easi3R</a>,
+                <a href="https://rover-xingyu.github.io/TTT3R/">TTT3R</a>, and
+                <a href="https://fanegg.github.io/Human3R/">Human3R</a>.
+              </p>
+            </div>
+          </article>
 
-      <table width="100%" align="center" border="0" cellspacing="0" cellpadding="20">
-      <tr>
-        <td>
-        <br>
-        <p align="right">
-          <font size="2">
-          template adapted from <a href="https://jonbarron.info/"><font size="2">this awesome website</font></a>
-          <br>
-        </font>
-        </p>
-        </td>
-      </tr>
-      </table>
-      <script async src="https://www.googletagmanager.com/gtag/js?id=G-09E1P1X08Y"></script>
-      <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-09E1P1X08Y');
-      </script>
-    </td>
-    </tr>
-  </table>
+          <article class="talk-item">
+            <img class="talk-thumb" src="img/talk_inferring.png" alt="Inferring the physical world and camera poses from images talk">
+            <div>
+              <h3>Inferring the physical world and camera poses from images</h3>
+              <p class="talk-meta"><strong>ETH Zurich</strong>, 2023</p>
+              <p class="summary">Sharing the intuition of dealing with dynamic objects in our previous work and giving a prospect of handling the tracking problem via neural fields.</p>
+            </div>
+          </article>
+
+          <article class="talk-item">
+            <img class="talk-thumb" src="img/HaNeRF_talk.png" alt="Neural Radiance Fields for Unconstrained Photo Collections talk">
+            <div>
+              <h3>
+                <a href="https://www.shenlanxueyuan.com/open/course/155">
+                  光影幻象：神经辐射场中的时空流转<br>
+                  Neural Radiance Fields for Unconstrained Photo Collections
+                </a>
+              </h3>
+              <p class="talk-meta"><strong>深蓝学院 (Shenlan College online education)</strong>, 2022</p>
+              <p class="summary">
+                Introduction about Neural Radiance Fields (NeRF) for unconstrained photo collections, including
+                <a href="https://www.matthewtancik.com/nerf">NeRF</a>,
+                <a href="https://nerf-w.github.io/">NeRF in the Wild</a>, and
+                <a href="https://rover-xingyu.github.io/Ha-NeRF/">Ha-NeRF</a>.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="funding">
+        <div class="section-header">
+          <div>
+            <h2>Funding &amp; Grants</h2>
+            <p class="section-lede">I gratefully acknowledge support from the following programs and organizations.</p>
+          </div>
+        </div>
+        <ul class="compact-list">
+          <li>2026: <strong>Compute Grant</strong>, MiraclePlus &amp; Beijing Haidian Compute Lab.<br>奇绩创坛 &amp; 北京海淀算力实验室算力资助</li>
+          <li>2025: <strong>Dean's PhD Research Grant</strong>, School of Engineering, Westlake University.<br>西湖大学工学院院长专项博士生项目</li>
+        </ul>
+      </section>
+
+      <section class="section" id="teaching">
+        <div class="section-header">
+          <div>
+            <h2>Teaching</h2>
+          </div>
+        </div>
+
+        <div class="teaching-item">
+          <a class="course-thumb" href="http://www.inception3d.fun:2026/" aria-label="Machine Learning course page">
+            <span class="course-thumb-title">Machine Learning</span>
+            <span class="course-thumb-subtitle">Westlake University</span>
+          </a>
+          <p><a href="http://www.inception3d.fun:2026/">Machine Learning</a>, Teaching Assistant, Westlake University</p>
+        </div>
+      </section>
+
+      <section class="section" id="academic-services">
+        <div class="section-header">
+          <div>
+            <h2>Academic Services</h2>
+          </div>
+        </div>
+
+        <ul class="compact-list">
+          <li>
+            <strong>Area Chair</strong>
+            <ul>
+              <li>NeurIPS</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Outstanding Reviewer</strong>
+            <ul>
+              <li>Computer Vision: CVPR, ICCV, ECCV, 3DV, TPAMI</li>
+              <li>Machine Learning: NeurIPS, ICLR, ICML</li>
+              <li>Robotics: IROS</li>
+              <li>Graphics: SIGGRAPH, TOG, TVCG</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <footer class="footer">
+        <p>Template lineage: adapted from <a href="https://jonbarron.info/">Jon Barron's academic homepage</a>.</p>
+        <p>&copy; 2026 Xingyu Chen</p>
+      </footer>
+    </main>
   </body>
 </html>
-<!--  -->
