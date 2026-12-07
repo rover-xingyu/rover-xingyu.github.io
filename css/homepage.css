@@ -792,14 +792,6 @@ a[href*="alphaxiv" i] {
   box-shadow: 0 4px 12px rgba(28, 25, 23, 0.12);
   padding: 14px 18px;
   text-align: center;
-  text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.course-thumb:hover,
-.course-thumb:focus-visible {
-  background: #174b68;
-  transform: translateY(-1px);
 }
 
 .course-thumb-title,
