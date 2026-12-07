@@ -361,6 +361,62 @@ strong {
   aspect-ratio: 360 / 200;
 }
 
+.paper-media.media-loopvim {
+  aspect-ratio: 4 / 3;
+  background: white;
+  padding: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.media-loopvim img,
+.media-loopvim video {
+  object-fit: contain;
+}
+
+.media-loopvim .motion-backup {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: white;
+}
+
+.loopvim-name {
+  white-space: nowrap;
+}
+
+.loopvim-mark {
+  display: inline-block;
+  width: 1em;
+  aspect-ratio: 109 / 118;
+  margin-right: .24em;
+  /* The visible mark is centered 68 source pixels above the frame bottom. */
+  vertical-align: calc(.5cap - .624em);
+  background: url("../img/loopvim/title-mark-strip.webp") 0 0 / 3300% 100% no-repeat;
+}
+
+@keyframes loopvim-sparkle {
+  0% { background-position-x: 0%; animation-timing-function: steps(1, end); }
+  6.3793% { background-position-x: 3.125%; animation-timing-function: steps(31, end); }
+  95.3448%, 100% { background-position-x: 100%; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .loopvim-title:hover .loopvim-mark { animation: loopvim-sparkle 580ms 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loopvim-title:focus-visible .loopvim-mark { animation: loopvim-sparkle 580ms 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-loopvim .media-video { transition: none; }
+}
+
+@media (max-width: 639px) {
+  .paper-media.media-loopvim { max-width: 390px; }
+}
+
 .paper-media.media-motion {
   aspect-ratio: 5 / 2;
 }

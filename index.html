@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/homepage.css">
-    <script defer src="script/homepage.js"></script>
+    <link rel="stylesheet" href="css/homepage.css?v=loopvim">
+    <script defer src="script/homepage.js?v=loopvim"></script>
 
     <script type="application/ld+json">
       {
@@ -169,6 +169,31 @@
         <p class="note">Equal Contribution *, Corresponding Author †, Project Lead ⚑</p>
 
         <div class="paper-list" id="paper-list">
+          <article class="paper" id="loopvim">
+            <button type="button" class="paper-media media-swap media-loopvim" aria-label="Preview LoopViM reasoning efforts" aria-pressed="false">
+              <img src="img/loopvim/spatial-reasoning-open.svg" width="960" height="720" alt="Spatial reasoning. Five LoopViM presets trace the Pareto frontier from low to max. Nine colored symbols show the comparison results. Higher scores are up and more compute is to the right.">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true" width="1080" height="810"></video>
+            </button>
+            <div class="paper-content">
+              <h3><a class="loopvim-title" href="https://rover-xingyu.github.io/LoopViM/"><span class="loopvim-name"><span class="loopvim-mark" aria-hidden="true"></span>LoopViM:</span> Looped Visual Memory Transformer</a></h3>
+              <p class="authors">
+                <strong>Xingyu Chen</strong>,
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <a href="https://gaohchen.github.io/">Huachen Gao</a>,
+                <a href="https://mabaorui.github.io/">Baorui Ma</a>,
+                <a href="https://www.cvlibs.net/">Andreas Geiger</a>,
+                <a href="https://apchenstu.github.io/">Anpei Chen</a>
+              </p>
+              <p class="venue">arXiv, 2026</p>
+              <p class="paper-links">
+                <a href="https://rover-xingyu.github.io/LoopViM/">project page</a> /
+                <span>arXiv</span> /
+                <a href="https://github.com/Inception3D/LoopViM">code</a>
+              </p>
+              <p class="summary">Think deeper without waiting longer, looping over a compact working memory for spatial reasoning.</p>
+            </div>
+          </article>
+
           <article class="paper">
             <a class="paper-media media-swap media-wide media-r3 media-contain" href="https://kevinxu02.github.io/r3-site/" aria-label="R3 project page">
               <img src="img/r3.svg" alt="R3 confidence-weighted pairwise pose graph">

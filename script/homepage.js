@@ -75,7 +75,7 @@
     link.setAttribute("rel", Array.from(rel).join(" "));
   });
 
-  document.querySelectorAll(".media-swap").forEach((media) => {
+  document.querySelectorAll(".media-swap:not(.media-loopvim)").forEach((media) => {
     const video = media.querySelector("video");
 
     function activate() {
@@ -114,5 +114,82 @@
     media.addEventListener("pointerleave", deactivate);
     media.addEventListener("focusin", activate);
     media.addEventListener("focusout", deactivate);
+  });
+
+  const preview = document.querySelector(".media-loopvim");
+  if (!preview) return;
+  const film = preview.querySelector("video");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let playback;
+  let useAnimatedImage = false;
+
+  function stopPreview() {
+    if (!playback) return;
+    clearTimeout(playback.timer);
+    playback.image?.remove();
+    playback = null;
+    film.pause();
+    if (film.readyState) film.currentTime = 0;
+    preview.classList.remove("is-active");
+    preview.setAttribute("aria-pressed", "false");
+  }
+
+  async function startPreview() {
+    if (playback) return;
+    const request = {};
+    playback = request;
+
+    function reveal() {
+      preview.classList.add("is-active");
+      preview.setAttribute("aria-pressed", "true");
+    }
+
+    async function playAnimatedImage() {
+      if (playback !== request || request.image) return;
+      const image = new Image();
+      request.image = image;
+      image.className = "motion-backup";
+      image.alt = "";
+      image.src = "img/loopvim/boxed-motion.webp";
+      try {
+        await image.decode();
+        if (playback !== request || preview.classList.contains("is-active")) return;
+        useAnimatedImage = true;
+        film.pause();
+        preview.append(image);
+        reveal();
+      } catch {
+        if (playback === request && !preview.classList.contains("is-active")) stopPreview();
+      }
+    }
+
+    if (useAnimatedImage) return playAnimatedImage();
+    if (!film.hasAttribute("src")) {
+      const pixels = preview.clientWidth * window.devicePixelRatio;
+      film.src = pixels > 640 && !navigator.connection?.saveData
+        ? "img/loopvim/boxed-hd.mp4" : "img/loopvim/boxed-light.mp4";
+    }
+    request.timer = setTimeout(playAnimatedImage, 3500);
+    try {
+      await film.play();
+      if (playback !== request) return;
+      clearTimeout(request.timer);
+      reveal();
+    } catch {
+      clearTimeout(request.timer);
+      playAnimatedImage();
+    }
+  }
+
+  preview.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && !reducedMotion.matches) startPreview();
+  });
+  preview.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") stopPreview();
+  });
+  preview.addEventListener("click", () => playback ? stopPreview() : startPreview());
+  preview.addEventListener("blur", stopPreview);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopPreview();
   });
 })();
