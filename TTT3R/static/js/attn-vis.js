@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="display: flex; flex-direction: column; align-items: center;">
                                 <span style="text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 0px;">Video</span>
                                 <div id="rgb-video-container" style="position: relative; display: flex; justify-content: center; align-items: center;">
-                                    <video id="rgb-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
+                                    <video loading="lazy" id="rgb-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
                                         <source id="rgb-video-source" type="video/mp4">
                                     </video>
                                 </div>
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="display: flex; flex-direction: column; align-items: center;">
                                 <span style="text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 0px;">Image attention</span>
                                 <div id="middle-video-container" style="position: relative; display: flex; justify-content: center; align-items: center;">
-                                    <video id="middle-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
+                                    <video loading="lazy" id="middle-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
                                         <source id="middle-video-source" type="video/mp4">
                                     </video>
                                 </div>
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="display: flex; flex-direction: column; align-items: center;">
                                 <span style="text-align: center; font-size: 16px; font-weight: bold; margin-bottom: 0px;">Per-token state learning rates</span>
                                 <div id="attn-video-container" style="position: relative; display: flex; justify-content: center; align-items: center;">
-                                    <video id="attn-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
+                                    <video loading="lazy" id="attn-video" autoplay muted playsinline disablePictureInPicture controlsList="nodownload nofullscreen" style="height: 280px; width: auto; object-fit: contain;">
                                         <source id="attn-video-source" type="video/mp4">
                                     </video>
                                 </div>

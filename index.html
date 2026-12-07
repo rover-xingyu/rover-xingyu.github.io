@@ -25,7 +25,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/homepage.css?v=loopvim">
-    <script defer src="script/homepage.js?v=loopvim-2"></script>
+    <script defer src="script/homepage.js?v=loopvim-3"></script>
 
     <script type="application/ld+json">
       {
@@ -148,8 +148,8 @@
         </div>
 
         <a class="portrait media-swap media-square" href="img/me3.jpg" download="Xingyu_Chen_portrait.jpg" aria-label="Download portrait" title="Download portrait">
-          <img src="img/me3.jpg" alt="Xingyu Chen portrait" loading="eager">
-          <img class="media-hover" src="img/me4o.png" alt="" aria-hidden="true">
+          <img src="img/me3.webp" alt="Xingyu Chen portrait" loading="eager">
+          <img class="media-hover" src="img/me4o.jpg" alt="" aria-hidden="true">
         </a>
       </header>
 
@@ -176,10 +176,10 @@
 
         <div class="paper-list" id="paper-list">
           <article class="paper" id="loopvim">
-            <button type="button" class="paper-media media-swap media-loopvim" aria-label="Preview LoopViM reasoning efforts" aria-pressed="false">
+            <a class="paper-media media-swap media-loopvim" href="https://rover-xingyu.github.io/LoopViM/" aria-label="LoopViM project page">
               <img src="img/loopvim/spatial-reasoning-open.svg" width="960" height="720" alt="Spatial reasoning. Five LoopViM presets trace the Pareto frontier from low to max. Nine colored symbols show the comparison results. Higher scores are up and more compute is to the right.">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true" width="1080" height="810"></video>
-            </button>
+            </a>
             <div class="paper-content">
               <h3><a class="loopvim-title" href="https://rover-xingyu.github.io/LoopViM/"><span class="loopvim-name"><span class="loopvim-mark" aria-hidden="true"></span>LoopViM:</span> Looped Visual Memory Transformer</a></h3>
               <p class="authors">
@@ -229,7 +229,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://r-itk.github.io/globalsplat/" aria-label="GlobalSplat project page">
-              <img src="img/globalSplat.jpg" alt="GlobalSplat preview">
+              <img loading="lazy" src="img/globalSplat.jpg" alt="GlobalSplat preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/globalSplat.mp4" type="video/mp4">
               </video>
@@ -256,7 +256,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-motion media-contain" href="https://motion3-to-4.github.io/" aria-label="Motion 3-to-4 project page">
-              <img src="img/motion3to4.jpg" alt="Motion 3-to-4 preview">
+              <img loading="lazy" src="img/motion3to4.jpg" alt="Motion 3-to-4 preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/motion3to4.mp4" type="video/mp4">
               </video>
@@ -282,7 +282,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-ttt3r media-contain" href="https://rover-xingyu.github.io/TTT3R" aria-label="TTT3R project page">
-              <img src="img/ttt3r.jpg" alt="TTT3R preview">
+              <img loading="lazy" src="img/ttt3r.jpg" alt="TTT3R preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/ttt3r.mp4" type="video/mp4">
               </video>
@@ -290,7 +290,7 @@
             <div class="paper-content">
               <h3>
                 <a href="https://rover-xingyu.github.io/TTT3R">
-                  <img class="paper-icon" src="img/ttt3r_icon.png" alt="" aria-hidden="true">
+                  <img class="paper-icon" src="img/ttt3r_icon.webp" alt="" aria-hidden="true">
                   TTT3R: 3D Reconstruction as Test-Time Training
                 </a>
               </h3>
@@ -314,7 +314,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-human3r media-contain" href="https://fanegg.github.io/Human3R/" aria-label="Human3R project page">
-              <img src="img/human3r.jpg" alt="Human3R preview">
+              <img loading="lazy" src="img/human3r.jpg" alt="Human3R preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/human3r.mp4" type="video/mp4">
               </video>
@@ -322,7 +322,7 @@
             <div class="paper-content">
               <h3>
                 <a href="https://fanegg.github.io/Human3R/">
-                  <img class="paper-icon" src="img/human3r_icon.png" alt="" aria-hidden="true">
+                  <img class="paper-icon" src="img/human3r_icon.webp" alt="" aria-hidden="true">
                   Human3R: Everyone Everywhere All at Once
                 </a>
               </h3>
@@ -347,7 +347,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://easi3r.github.io/" aria-label="Easi3R project page">
-              <img src="img/Easi3R.jpg" alt="Easi3R preview">
+              <img loading="lazy" src="img/Easi3R.jpg" alt="Easi3R preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/Easi3R.mp4" type="video/mp4">
               </video>
@@ -374,7 +374,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-feat2gs media-contain" href="https://fanegg.github.io/Feat2GS/" aria-label="Feat2GS project page">
-              <img src="img/feat2gs.jpg" alt="Feat2GS preview">
+              <img loading="lazy" src="img/feat2gs.webp" alt="Feat2GS preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/feat2gs.mp4" type="video/mp4">
               </video>
@@ -403,7 +403,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://rover-xingyu.github.io/L2G-NeRF/" aria-label="L2G-NeRF project page">
-              <img src="img/l2g.jpg" alt="L2G-NeRF preview">
+              <img loading="lazy" src="img/l2g.webp" alt="L2G-NeRF preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/l2g.mp4" type="video/mp4">
               </video>
@@ -435,7 +435,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://fanegg.github.io/UV-Volumes/" aria-label="UV Volumes project page">
-              <img src="img/retexture.png" alt="UV Volumes preview">
+              <img loading="lazy" src="img/retexture.webp" alt="UV Volumes preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/uv_volume.mp4" type="video/mp4">
               </video>
@@ -468,8 +468,8 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://github.com/rover-xingyu/PROCA" aria-label="PROCA repository">
-              <img src="img/proca1.jpg" alt="PROCA preview">
-              <img class="media-hover" src="img/proca2.jpg" alt="" aria-hidden="true">
+              <img loading="lazy" src="img/proca1.jpg" alt="PROCA preview">
+              <img loading="lazy" class="media-hover" src="img/proca2.webp" alt="" aria-hidden="true">
             </a>
             <div class="paper-content">
               <h3><a href="https://github.com/rover-xingyu/PROCA">PROCA: Place Recognition under Occlusion and Changing Appearance via Disentangled Representations</a></h3>
@@ -492,7 +492,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-bpnpl media-contain" href="https://arxiv.org/pdf/2210.04543.pdf" aria-label="Sparse semantic map localization paper">
-              <img src="img/bpnpl.png" alt="Sparse semantic map localization preview">
+              <img loading="lazy" src="img/bpnpl.png" alt="Sparse semantic map localization preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/bpnpl.mp4" type="video/mp4">
               </video>
@@ -515,7 +515,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://rover-xingyu.github.io/Ha-NeRF/" aria-label="Ha-NeRF project page">
-              <img src="img/teaser.png" alt="Ha-NeRF preview">
+              <img loading="lazy" src="img/teaser.webp" alt="Ha-NeRF preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/video-teaser_crop.mp4" type="video/mp4">
               </video>
@@ -547,7 +547,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://arxiv.org/pdf/2210.04562.pdf" aria-label="Real-time semantic mapping paper">
-              <img src="img/rds-slam2.png" alt="RDS-SLAM preview">
+              <img loading="lazy" src="img/rds-slam2.webp" alt="RDS-SLAM preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/rds-slam_cccc.mp4" type="video/mp4">
               </video>
@@ -572,7 +572,7 @@
 
           <article class="paper">
             <a class="paper-media media-swap media-wide media-contain" href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf" aria-label="Navigation Command Matching paper">
-              <img src="img/ICRA2020_overview.png" alt="Navigation Command Matching preview">
+              <img loading="lazy" src="img/ICRA2020_overview.webp" alt="Navigation Command Matching preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/ICRA2020_web_c.mp4" type="video/mp4">
               </video>
@@ -609,7 +609,7 @@
         <div class="project-grid">
           <article class="project-card">
             <a class="media-swap media-contain" href="https://gr.xjtu.edu.cn/en/web/jrxue/xue" aria-label="Kuafu project">
-              <img src="img/kuafu.png" alt="Kuafu autonomous driving platform">
+              <img loading="lazy" src="img/kuafu.webp" alt="Kuafu autonomous driving platform">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/kuafu.mp4" type="video/mp4">
               </video>
@@ -630,7 +630,7 @@
 
           <article class="project-card">
             <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Hand project preview">
-              <img src="img/robot_hand.png" alt="Robotic hand prototype">
+              <img loading="lazy" src="img/robot_hand.webp" alt="Robotic hand prototype">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/robot_hand.mp4" type="video/mp4">
               </video>
@@ -645,7 +645,7 @@
 
           <article class="project-card">
             <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Arm project preview">
-              <img src="img/robot_arm.jpg" alt="Robotic arm prototype">
+              <img loading="lazy" src="img/robot_arm.webp" alt="Robotic arm prototype">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/robot_arm.mp4" type="video/mp4">
               </video>
@@ -669,7 +669,7 @@
 
         <div class="talk-list">
           <article class="talk-item">
-            <img class="talk-thumb" src="img/3dfm_talk.png" alt="Secrets Behind 3D Foundation Models talk">
+            <img width="4400" height="2318" loading="lazy" class="talk-thumb" src="img/3dfm_talk.png" alt="Secrets Behind 3D Foundation Models talk">
             <div>
               <h3>
                 三维基础模型的秘密<br>
@@ -687,7 +687,7 @@
           </article>
 
           <article class="talk-item">
-            <img class="talk-thumb" src="img/talk_inferring.png" alt="Inferring the physical world and camera poses from images talk">
+            <img width="720" height="720" loading="lazy" class="talk-thumb" src="img/talk_inferring.png" alt="Inferring the physical world and camera poses from images talk">
             <div>
               <h3>Inferring the physical world and camera poses from images</h3>
               <p class="talk-meta"><strong>ETH Zurich</strong>, 2023</p>
@@ -696,7 +696,7 @@
           </article>
 
           <article class="talk-item">
-            <img class="talk-thumb" src="img/HaNeRF_talk.png" alt="Neural Radiance Fields for Unconstrained Photo Collections talk">
+            <img width="720" height="720" loading="lazy" class="talk-thumb" src="img/HaNeRF_talk.webp" alt="Neural Radiance Fields for Unconstrained Photo Collections talk">
             <div>
               <h3>
                 <a href="https://www.shenlanxueyuan.com/open/course/155">

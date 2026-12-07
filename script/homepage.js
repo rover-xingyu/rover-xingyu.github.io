@@ -131,18 +131,12 @@
     film.pause();
     if (film.readyState) film.currentTime = 0;
     preview.classList.remove("is-active");
-    preview.setAttribute("aria-pressed", "false");
   }
 
-  async function startPreview(fromHover = false) {
-    if (playback) return;
-    const request = { fromHover };
+  async function startPreview() {
+    if (playback || reducedMotion.matches) return;
+    const request = {};
     playback = request;
-
-    function reveal() {
-      preview.classList.add("is-active");
-      preview.setAttribute("aria-pressed", "true");
-    }
 
     async function playAnimatedImage() {
       if (playback !== request || request.image) return;
@@ -157,7 +151,7 @@
         useAnimatedImage = true;
         film.pause();
         preview.append(image);
-        reveal();
+        preview.classList.add("is-active");
       } catch {
         if (playback === request && !preview.classList.contains("is-active")) stopPreview();
       }
@@ -174,7 +168,7 @@
       await film.play();
       if (playback !== request) return;
       clearTimeout(request.timer);
-      reveal();
+      preview.classList.add("is-active");
     } catch {
       clearTimeout(request.timer);
       playAnimatedImage();
@@ -182,12 +176,14 @@
   }
 
   preview.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && !reducedMotion.matches) startPreview(true);
+    if (event.pointerType === "mouse") startPreview();
   });
   preview.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse" && playback?.fromHover) stopPreview();
+    if (event.pointerType === "mouse" && !preview.matches(":focus-visible")) stopPreview();
   });
-  preview.addEventListener("click", () => playback ? stopPreview() : startPreview());
+  preview.addEventListener("focus", () => {
+    if (preview.matches(":focus-visible")) startPreview();
+  });
   preview.addEventListener("blur", stopPreview);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stopPreview();
