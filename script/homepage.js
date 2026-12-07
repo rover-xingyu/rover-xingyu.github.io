@@ -134,9 +134,9 @@
     preview.setAttribute("aria-pressed", "false");
   }
 
-  async function startPreview() {
+  async function startPreview(fromHover = false) {
     if (playback) return;
-    const request = {};
+    const request = { fromHover };
     playback = request;
 
     function reveal() {
@@ -182,10 +182,10 @@
   }
 
   preview.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && !reducedMotion.matches) startPreview();
+    if (event.pointerType === "mouse" && !reducedMotion.matches) startPreview(true);
   });
   preview.addEventListener("pointerleave", (event) => {
-    if (event.pointerType === "mouse") stopPreview();
+    if (event.pointerType === "mouse" && playback?.fromHover) stopPreview();
   });
   preview.addEventListener("click", () => playback ? stopPreview() : startPreview());
   preview.addEventListener("blur", stopPreview);
