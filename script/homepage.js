@@ -75,24 +75,23 @@
     link.setAttribute("rel", Array.from(rel).join(" "));
   });
 
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   document.querySelectorAll(".media-swap:not(.media-loopvim)").forEach((media) => {
     const video = media.querySelector("video");
 
-    function activate() {
-      media.classList.add("is-active");
+    async function activate() {
       if (!video) {
+        media.classList.add("is-active");
         return;
       }
 
-      if (video.readyState === 0) {
-        video.load();
-      }
-
-      const playPromise = video.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {
-          media.classList.remove("is-active");
-        });
+      if (reducedMotion.matches || !video.paused) return;
+      try {
+        // Keep the cover visible until playback starts.
+        await video.play();
+        if (!video.paused) media.classList.add("is-active");
+      } catch {
+        // Playback can be interrupted by a quick pointer exit.
       }
     }
 
@@ -103,23 +102,25 @@
       }
 
       video.pause();
-      try {
-        video.currentTime = 0;
-      } catch (error) {
-        // Some browsers disallow seeking before metadata is available.
-      }
+      if (video.readyState) video.currentTime = 0;
     }
 
-    media.addEventListener("pointerenter", activate);
-    media.addEventListener("pointerleave", deactivate);
-    media.addEventListener("focusin", activate);
+    media.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch" || !video) activate();
+    });
+    media.addEventListener("pointerleave", (event) => {
+      if ((event.pointerType !== "touch" || !video) && !media.matches(":focus-visible")) deactivate();
+    });
+    media.addEventListener("focusin", () => {
+      // A tap on a standalone demo can play it. Linked previews navigate directly.
+      if (!media.matches("a") || media.matches(":focus-visible")) activate();
+    });
     media.addEventListener("focusout", deactivate);
   });
 
   const preview = document.querySelector(".media-loopvim");
   if (!preview) return;
   const film = preview.querySelector("video");
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   let playback;
   let useAnimatedImage = false;
 

@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/homepage.css?v=loopvim">
-    <script defer src="script/homepage.js?v=loopvim-3"></script>
+    <link rel="stylesheet" href="css/homepage.css?v=white-previews">
+    <script defer src="script/homepage.js?v=paper-previews"></script>
 
     <script type="application/ld+json">
       {
@@ -175,6 +175,36 @@
         <p class="note">Equal Contribution *, Corresponding Author †, Project Lead ⚑</p>
 
         <div class="paper-list" id="paper-list">
+          <article class="paper" id="nanorelive">
+            <a class="paper-media media-swap media-nanorelive" href="https://fanegg.github.io/nanorelive-page/" aria-label="NanoRelive project page">
+              <img src="img/nanorelive.jpg" width="640" height="360" alt="A retro computer beside a Christmas tree shows a yellow bench by a snowy lake.">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true" width="320" height="180" poster="img/nanorelive.jpg">
+                <source src="img/nanorelive.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3>
+                <a href="https://fanegg.github.io/nanorelive-page/"><img class="paper-icon" src="img/nanorelive-icon.png" width="20" height="20" alt="">NanoRelive: Interactive Video Replay in Real Time</a>
+              </h3>
+              <p class="authors">
+                <a href="https://fanegg.github.io/">Yue Chen</a>,
+                <strong>Xingyu Chen</strong>,
+                <a href="https://www.yukaicheng.cn/">Kaicheng Yu</a>,
+                <a href="https://virtualhumans.mpi-inf.mpg.de/">Gerard Pons-Moll</a>,
+                <a href="https://xiuyuliang.cn/">Yuliang Xiu</a>
+              </p>
+              <p class="venue">arXiv, 2026</p>
+              <p class="paper-links">
+                <a href="https://fanegg.github.io/nanorelive-page/">project page</a> /
+                <a href="https://arxiv.org/abs/2612.27224">arXiv</a> /
+                <a href="https://github.com/fanegg/NanoRelive">code</a> /
+                <a href="https://huggingface.co/faneggg/NanoRelive">model</a> /
+                <a href="https://fanegg.github.io/nanorelive-page/play/">interactive demo</a>
+              </p>
+              <p class="summary">Turn a real captured video into a playable world you can explore and edit in real time.</p>
+            </div>
+          </article>
+
           <article class="paper" id="loopvim">
             <a class="paper-media media-swap media-loopvim" href="https://rover-xingyu.github.io/LoopViM/" aria-label="LoopViM project page">
               <img src="img/loopvim/spatial-reasoning-open.svg" width="960" height="720" alt="Spatial reasoning. Five LoopViM presets trace the Pareto frontier from low to max. Nine colored symbols show the comparison results. Higher scores are up and more compute is to the right.">
@@ -197,6 +227,61 @@
                 <a href="https://github.com/Inception3D/LoopViM">code</a>
               </p>
               <p class="summary">Think deeper without waiting longer, looping over a compact working memory for spatial reasoning.</p>
+            </div>
+          </article>
+
+          <article class="paper" id="adavggt">
+            <a class="paper-media media-swap media-adavggt" href="https://shaoyaoqw.github.io/AdaVGGT/" aria-label="AdaVGGT project page">
+              <img loading="lazy" src="img/adavggt.svg" width="800" height="484" alt="AdaVGGT updates LoRA adapters on overlapping video chunks and aligns their camera trajectories.">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true" width="800" height="484" poster="img/adavggt.svg">
+                <source src="img/adavggt-kitti08.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://shaoyaoqw.github.io/AdaVGGT/">AdaVGGT: Self-Supervised Test-Time Adaptation of VGGT</a></h3>
+              <p class="authors">
+                <a href="https://github.com/shaoyaoqw">Yao&nbsp;Shan</a>,
+                <strong>Xingyu&nbsp;Chen</strong>,
+                <a href="https://xiuyuliang.cn/">Yuliang&nbsp;Xiu</a>,
+                <a href="https://scholar.google.com/citations?user=yAWtq6QAAAAJ&amp;hl=en">Naiyan&nbsp;Wang</a>
+              </p>
+              <p class="venue">arXiv, 2026</p>
+              <p class="paper-links">
+                <a href="https://shaoyaoqw.github.io/AdaVGGT/">project page</a> /
+                <a href="https://arxiv.org/abs/2612.03732">arXiv</a> /
+                <a href="https://github.com/shaoyaoqw/AdaVGGT">code</a>
+              </p>
+              <p class="summary">Adapts VGGT’s depth and pose heads with LoRA, reducing mean tracking error by 66% on KITTI&nbsp;Odometry.</p>
+            </div>
+          </article>
+
+          <article class="paper" id="hrope">
+            <a class="paper-media media-swap media-hrope" href="https://gaohchen.github.io/HRoPE/" aria-label="HRoPE project page">
+              <img loading="lazy" src="img/hrope.webp" width="800" height="484" alt="Two cameras observe the same patch on a tilted plane from different viewpoints.">
+              <video class="media-video" muted loop playsinline preload="none" aria-hidden="true" width="800" height="484">
+                <source src="img/hrope.mp4" type="video/mp4">
+              </video>
+            </a>
+            <div class="paper-content">
+              <h3><a href="https://gaohchen.github.io/HRoPE/">HRoPE: Homography Relative Positional Encoding</a></h3>
+              <p class="authors">
+                <a href="https://gaohchen.github.io/">Huachen&nbsp;Gao*</a>,
+                Yang&nbsp;Yang*,
+                <a href="https://github.com/Yubel426/">Xiaoqian&nbsp;Liang</a>,
+                <strong>Xingyu&nbsp;Chen</strong>,
+                <a href="https://youjiazhang.github.io/">Youjia&nbsp;Zhang</a>,
+                <a href="https://qzhang-cv.github.io/">Qi&nbsp;Zhang</a>,
+                <a href="https://mabaorui.github.io/">Baorui&nbsp;Ma</a>,
+                <a href="https://apchenstu.github.io/">Anpei&nbsp;Chen†</a>,
+                <a href="https://weiyang-hust.github.io/">Wei&nbsp;Yang†</a>
+              </p>
+              <p class="venue">International Conference on Learning Representations (ICLR), 2027</p>
+              <p class="paper-links">
+                <a href="https://gaohchen.github.io/HRoPE/">project page</a> /
+                <a href="https://arxiv.org/abs/2610.28284">arXiv</a> /
+                <a href="https://github.com/Inception3D/HRoPE">GitHub</a>
+              </p>
+              <p class="summary">Models each patch as a local 3D plane and uses plane-induced homographies to align features across views.</p>
             </div>
           </article>
 
@@ -227,11 +312,11 @@
             </div>
           </article>
 
-          <article class="paper">
+          <article class="paper" id="globalsplat">
             <a class="paper-media media-swap media-wide media-contain" href="https://r-itk.github.io/globalsplat/" aria-label="GlobalSplat project page">
               <img loading="lazy" src="img/globalSplat.jpg" alt="GlobalSplat preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
-                <source src="img/globalSplat.mp4" type="video/mp4">
+                <source src="img/globalSplat.mp4?v=geometry" type="video/mp4">
               </video>
             </a>
             <div class="paper-content">
@@ -373,7 +458,7 @@
           </article>
 
           <article class="paper">
-            <a class="paper-media media-swap media-wide media-feat2gs media-contain" href="https://fanegg.github.io/Feat2GS/" aria-label="Feat2GS project page">
+            <a class="paper-media media-swap media-wide media-contain" href="https://fanegg.github.io/Feat2GS/" aria-label="Feat2GS project page">
               <img loading="lazy" src="img/feat2gs.webp" alt="Feat2GS preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/feat2gs.mp4" type="video/mp4">
@@ -433,11 +518,11 @@
             </div>
           </article>
 
-          <article class="paper">
-            <a class="paper-media media-swap media-wide media-contain" href="https://fanegg.github.io/UV-Volumes/" aria-label="UV Volumes project page">
+          <article class="paper" id="uv-volumes">
+            <a class="paper-media media-swap media-uv" href="https://fanegg.github.io/UV-Volumes/" aria-label="UV Volumes project page">
               <img loading="lazy" src="img/retexture.webp" alt="UV Volumes preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
-                <source src="img/uv_volume.mp4" type="video/mp4">
+                <source src="img/uv_volume.mp4?v=white" type="video/mp4">
               </video>
             </a>
             <div class="paper-content">
@@ -545,11 +630,11 @@
             </div>
           </article>
 
-          <article class="paper">
-            <a class="paper-media media-swap media-wide media-contain" href="https://arxiv.org/pdf/2210.04562.pdf" aria-label="Real-time semantic mapping paper">
+          <article class="paper" id="rds-slam">
+            <a class="paper-media media-swap media-rds" href="https://arxiv.org/pdf/2210.04562.pdf" aria-label="Real-time semantic mapping paper">
               <img loading="lazy" src="img/rds-slam2.webp" alt="RDS-SLAM preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
-                <source src="img/rds-slam_cccc.mp4" type="video/mp4">
+                <source src="img/rds-slam_cccc.mp4?v=white" type="video/mp4">
               </video>
             </a>
             <div class="paper-content">
@@ -558,7 +643,7 @@
                 <strong>Xingyu Chen</strong>,
                 <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
                 <a href="http://www.lotvs.net/JianwuFang/">Jianwu Fang</a>,
-                Yuxin Pan,
+                Yuxin&nbsp;Pan,
                 <a href="https://scholar.google.com.hk/citations?user=iqMe3p8AAAAJ&hl=zh-CN">Nanning Zheng</a>
               </p>
               <p class="venue">IEEE Intelligent Vehicles Symposium (IV), 2020</p>
@@ -570,17 +655,17 @@
             </div>
           </article>
 
-          <article class="paper">
+          <article class="paper" id="navigation-command-matching">
             <a class="paper-media media-swap media-wide media-contain" href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf" aria-label="Navigation Command Matching paper">
               <img loading="lazy" src="img/ICRA2020_overview.webp" alt="Navigation Command Matching preview">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
-                <source src="img/ICRA2020_web_c.mp4" type="video/mp4">
+                <source src="img/ICRA2020_web_c.mp4?v=light" type="video/mp4">
               </video>
             </a>
             <div class="paper-content">
               <h3><a href="https://www.researchgate.net/profile/Pan-Yuxin/publication/340082526_Navigation_Command_Matching_for_Vision-based_Autonomous_Driving/links/600a288192851c13fe2a8d5a/Navigation-Command-Matching-for-Vision-based-Autonomous-Driving.pdf">Navigation Command Matching for Vision-based Autonomous Driving</a></h3>
               <p class="authors">
-                Yuxin Pan,
+                Yuxin&nbsp;Pan,
                 <a href="https://gr.xjtu.edu.cn/en/web/jrxue">Jianru Xue†</a>,
                 <a href="https://scholar.google.no/citations?user=n4v0ev8AAAAJ&hl=no">Pengfei Zhang</a>,
                 <a href="https://wlouyang.github.io/">Wanli Ouyang</a>,
@@ -629,7 +714,7 @@
           </article>
 
           <article class="project-card">
-            <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Hand project preview">
+            <div class="media-swap media-contain media-letterboxed" tabindex="0" aria-label="Robotic Hand project preview">
               <img loading="lazy" src="img/robot_hand.webp" alt="Robotic hand prototype">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/robot_hand.mp4" type="video/mp4">
@@ -644,7 +729,7 @@
           </article>
 
           <article class="project-card">
-            <div class="media-swap media-contain" tabindex="0" aria-label="Robotic Arm project preview">
+            <div class="media-swap media-contain media-letterboxed" tabindex="0" aria-label="Robotic Arm project preview">
               <img loading="lazy" src="img/robot_arm.webp" alt="Robotic arm prototype">
               <video class="media-video" muted loop playsinline preload="none" aria-hidden="true">
                 <source src="img/robot_arm.mp4" type="video/mp4">
